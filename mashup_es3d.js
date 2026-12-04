@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4023)
+// EYE SPY 3D - ENGINE (V4024)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4023';
+  const VERSION = 'V4024';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -1499,12 +1499,12 @@
         <button class="es3d-btn" type="button" id="es3d-keep-playing">Keep playing</button>`}
 
       <div class="es3d-section">
-        <h3>Eye Spy 3D Part 2: The rest of the store!</h3>
+        <h3>Eye Spy 3D Part 2: The Rest of the Shop!</h3>
         <p>Sign up and we will email you when Part 2 opens.</p>
         <form id="es3d-signup" novalidate>
           <input type="email" id="es3d-email" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
           <label class="es3d-consent"><input type="checkbox" id="es3d-consent">
-            <span>Yes, ABM Visual may email me about Eye Spy 3D. I can unsubscribe at any time.</span></label>
+            <span>Yes, ABM visual may email me about Eye Spy 3D. I can unsubscribe at any time.</span></label>
           <button class="es3d-btn" type="submit">Sign me up</button>
           <p class="es3d-note" id="es3d-signup-note"></p>
         </form>
