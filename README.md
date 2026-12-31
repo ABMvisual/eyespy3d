@@ -26,6 +26,15 @@ https://mpembed.com/show/?m=xqbmbKAYgu6&mpu=3780&customjs=https://cdn.jsdelivr.n
 
 After merging a change into `main`, open `https://purge.jsdelivr.net/gh/ABMvisual/eyespy3d@main/mashup_es3d.js` once so the live game picks it up straight away (otherwise it can take up to 12 hours).
 
+## Popup films
+
+Each object's popup plays a short silent film over its photo, then holds on the last frame. The films are not on `main`: each level has a branch of its own, `popup-videos-level-01` to `popup-videos-level-14`, because jsDelivr stops serving a branch once it passes 50 MB, and any single file over 20 MB.
+
+- Every object has two files, named after its id: `pink-bo-peep.mp4` (1920 x 1080) and `pink-bo-peep-720.mp4` (1280 x 720, used on phones and slow connections). H.264, 30 fps, no audio track.
+- To replace a film, push the new files to that level's branch under the same names, then open `https://purge.jsdelivr.net/gh/ABMvisual/eyespy3d@popup-videos-level-NN/<file name>` for each one.
+- Objects without a film are listed in `NO_FILM`; `FILMS_ON` switches all films off.
+- The photo stays underneath, so a missing, blocked, or slow film leaves the popup as it was. Players using reduced motion see photos only.
+
 ## To do
 
 - **Website:** the Eye Spy 3D page on abmvisual.com should be purely about the game and its AVCon Indie Games Room feature. It is original IP shared freely with anyone who wants to play, not a promotion for ABM Visual's services. A separate case study can cover the technology and how it was applied.

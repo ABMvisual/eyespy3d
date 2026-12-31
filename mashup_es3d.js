@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4024';
+  const VERSION = 'V4025';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -49,6 +49,17 @@
   const SHARE_URL = 'https://abmvisual.com/eye-spy-3d';
   // Colours of the photo popup's label bar (set by script, see stylePopup).
   const THEME = { bar: '#1a1714', barText: '#c4e82c' };
+  // The short film that plays over each object's popup photo. Each level's
+  // films sit on a branch of their own (popup-videos-level-01 and so on),
+  // because the delivery service stops serving any branch that passes 50 MB.
+  // File names are the object ids, see filmSlug(). Set FILMS_ON to false to go
+  // back to photos only.
+  const FILMS_ON = true;
+  const FILM_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@popup-videos-level-';
+  // Objects with no film yet: their popup keeps the photo.
+  const NO_FILM = ['wooden goanna', 'unarmed man'];
+  // Films that end on an empty screen: these fade back to the photo.
+  const FILM_ENDS_ON_PHOTO = ['a crow in the bag'];
   const SAVE_KEY = 'es3d_save_v1';
   const BOARD_KEY = 'es3d_board_v1';
   const BOARD_SIZE = 10;
@@ -535,6 +546,17 @@
         object-fit: cover !important; object-position: center !important;
       }
     }
+
+    /* The film sits exactly over the popup photo. The rules above hide every
+       other video on the page, so this one is switched back on by name. */
+    #customBillboardFull #es3d-film {
+      display: block !important; visibility: visible !important; position: absolute !important;
+      margin: 0 !important; padding: 0 !important; border: 0 !important; max-width: none !important; max-height: none !important;
+      background: transparent !important; object-fit: cover !important; object-position: center !important;
+      pointer-events: none !important; opacity: 0 !important; transition: opacity 0.15s linear !important;
+    }
+    #customBillboardFull #es3d-film.es3d-film-on { opacity: 1 !important; }
+    #customBillboardFull #es3d-film.es3d-film-leaving { opacity: 0 !important; transition-duration: 0.8s !important; }
 
     .es3d {
       --es-sun: #c4e82c; --es-night: #1a1714; --es-cream: #fbf3dc;
@@ -1074,7 +1096,7 @@
   // sound back on everywhere after unmuting.
   function applyMute() {
     clueAudio.muted = state.muted;
-    document.querySelectorAll('audio, video').forEach((node) => { node.muted = state.muted; });
+    document.querySelectorAll('audio, video:not(#es3d-film)').forEach((node) => { node.muted = state.muted; });
     try {
       if (introPlayer && introPlayer.mute) { if (state.muted) introPlayer.mute(); else introPlayer.unMute(); }
     } catch (e) {}
@@ -1607,6 +1629,7 @@
     } else {
       preloadLevelPhotos();
       preloadLevelNames();
+      preloadFilms(index);
       watchClueAudio();
     }
   }
@@ -1792,6 +1815,117 @@
     }
   }
 
+  // --- POPUP FILMS ---
+  // A silent film laid over the popup photo. The photo stays underneath the
+  // whole time, so if a film is missing, blocked or slow, the popup is simply
+  // the photo it always was.
+  const FILM_PATIENCE = 6000; // ms to wait for a film before leaving the photo up
+  const filmCache = {};       // address -> blob address, for the current level only
+  let filmQueue = 0;
+  let stopFilm = null;
+
+  function filmSlug(id) {
+    return id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function slowConnection() {
+    const net = navigator.connection;
+    return !!net && (net.saveData || /(^|-)[23]g$/.test(net.effectiveType || ''));
+  }
+
+  function filmUrl(levelIndex, item) {
+    if (!FILMS_ON || !item || NO_FILM.includes(item.id)) return '';
+    const small = slowConnection() || Math.min(window.innerWidth, window.innerHeight) < 600;
+    return FILM_BASE + String(levelIndex + 1).padStart(2, '0') + '/' + filmSlug(item.id) + (small ? '-720' : '') + '.mp4';
+  }
+
+  // Fetch the level's films one after another while the player is looking
+  // around, so each starts the moment its object is clicked.
+  async function preloadFilms(levelIndex) {
+    const turn = ++filmQueue;
+    Object.keys(filmCache).forEach((url) => { URL.revokeObjectURL(filmCache[url]); delete filmCache[url]; });
+    const level = LEVELS[levelIndex];
+    if (!FILMS_ON || !level || reducedMotion() || slowConnection()) return;
+    for (const item of level.items) {
+      const url = filmUrl(levelIndex, item);
+      if (!url || state.found[item.id]) continue;
+      try {
+        const reply = await fetch(url);
+        const blob = reply.ok ? await reply.blob() : null;
+        if (turn !== filmQueue) return;
+        if (blob) filmCache[url] = URL.createObjectURL(blob);
+      } catch (e) {}
+      if (turn !== filmQueue) return;
+    }
+  }
+
+  function playFilm(item, img) {
+    if (stopFilm) stopFilm();
+    const url = img && !reducedMotion() ? filmUrl(state.levelIndex, item) : '';
+    if (!url) return;
+    const video = document.createElement('video');
+    video.id = 'es3d-film';
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('aria-hidden', 'true');
+    video.disableRemotePlayback = true;
+    video.preload = 'auto';
+    video.src = filmCache[url] || url;
+
+    // Keep the film on the photo's exact box, whatever size the popup is.
+    const fit = () => {
+      const host = video.offsetParent;
+      if (!host || !img.isConnected) return;
+      const box = img.getBoundingClientRect();
+      const base = host.getBoundingClientRect();
+      const scaleX = base.width / host.offsetWidth || 1;
+      const scaleY = base.height / host.offsetHeight || 1;
+      const place = (prop, px) => video.style.setProperty(prop, px + 'px', 'important');
+      place('left', (box.left - base.left) / scaleX - host.clientLeft + host.scrollLeft);
+      place('top', (box.top - base.top) / scaleY - host.clientTop + host.scrollTop);
+      place('width', box.width / scaleX);
+      place('height', box.height / scaleY);
+    };
+    const watcher = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    let patience = 0;
+    const stop = () => {
+      if (stopFilm !== stop) return;
+      stopFilm = null;
+      clearTimeout(patience);
+      if (watcher) watcher.disconnect();
+      window.removeEventListener('resize', fit);
+      img.removeEventListener('load', fit);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      video.remove();
+    };
+    stopFilm = stop;
+    patience = setTimeout(stop, FILM_PATIENCE);
+    video.addEventListener('playing', () => {
+      clearTimeout(patience);
+      fit();
+      video.classList.add('es3d-film-on');
+    }, { once: true });
+    video.addEventListener('error', stop);
+    if (FILM_ENDS_ON_PHOTO.includes(item.id)) {
+      video.addEventListener('ended', () => {
+        video.classList.add('es3d-film-leaving');
+        setTimeout(stop, 900);
+      });
+    }
+    img.insertAdjacentElement('afterend', video);
+    fit();
+    if (watcher) watcher.observe(img);
+    window.addEventListener('resize', fit);
+    img.addEventListener('load', fit);
+    const started = video.play();
+    if (started && started.catch) started.catch(stop);
+  }
+
   let overlayWasOpen = false;
   let handledSignature = null;
   let popupPending = false;
@@ -1833,12 +1967,17 @@
         if (labelEl) stylePopup(overlay, labelEl, isAudioClue);
         if (!isAudioClue) {
           notePhotoFolder(img);
-          registerFind(labelEl ? labelEl.textContent : '', img ? img.getAttribute('src') : '');
+          const label = labelEl ? labelEl.textContent : '';
+          const src = img ? img.getAttribute('src') : '';
+          registerFind(label, src);
+          const level = state.phase === 'playing' ? LEVELS[state.levelIndex] : null;
+          playFilm(level ? matchItem(level, label, src) : null, img);
         }
       });
     }
     if (!open) {
       handledSignature = null;
+      if (stopFilm) stopFilm();
       if (overlayWasOpen) onPopupClosed();
     }
     overlayWasOpen = open;
