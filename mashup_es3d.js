@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4026';
+  const VERSION = 'V4027';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -52,10 +52,29 @@
   // The short film that plays over each object's popup photo. Each level's
   // films sit on a branch of their own (popup-videos-level-01 and so on),
   // because the delivery service stops serving any branch that passes 50 MB.
+  // The game asks for each branch by the exact version listed here, so players
+  // never get an out-of-date copy: after changing a film, put its branch's new
+  // commit id in this list.
   // File names are the object ids, see filmSlug(). Set FILMS_ON to false to go
   // back to photos only.
   const FILMS_ON = true;
-  const FILM_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@popup-videos-level-';
+  const FILM_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@';
+  const FILM_VERSIONS = [
+    '99350de61f15', // level 1
+    '43f52107fb90', // level 2
+    'afe4dfa82607', // level 3
+    '6140284bb601', // level 4
+    'e5e8402c991f', // level 5
+    'ba6f2d35f6f3', // level 6
+    '709d809fff72', // level 7
+    '151b2716d027', // level 8
+    '8834078012a8', // level 9
+    '2489776d68f9', // level 10
+    '5020a756f056', // level 11
+    'b743ee43ad7e', // level 12
+    '21ac2c1e71d9', // level 13
+    '086b63cf6814', // level 14
+  ];
   // Objects with no film yet: their popup keeps the photo.
   const NO_FILM = ['wooden goanna', 'unarmed man'];
   // Films that end on an empty screen: these fade back to the photo.
@@ -1836,7 +1855,8 @@
   function filmUrl(levelIndex, item) {
     if (!FILMS_ON || !item || NO_FILM.includes(item.id)) return '';
     const small = slowConnection() || Math.min(window.innerWidth, window.innerHeight) < 600;
-    return FILM_BASE + String(levelIndex + 1).padStart(2, '0') + '/' + filmSlug(item.id) + (small ? '-720' : '') + '.mp4';
+    if (!FILM_VERSIONS[levelIndex]) return '';
+    return FILM_BASE + FILM_VERSIONS[levelIndex] + '/' + filmSlug(item.id) + (small ? '-720' : '') + '.mp4';
   }
 
   // Fetch the level's films one after another while the player is looking

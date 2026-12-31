@@ -31,7 +31,7 @@ After merging a change into `main`, open `https://purge.jsdelivr.net/gh/ABMvisua
 Each object's popup plays a short silent film over its photo, then holds on the last frame. The films are not on `main`: each level has a branch of its own, `popup-videos-level-01` to `popup-videos-level-14`, because jsDelivr stops serving a branch once it passes 50 MB, and any single file over 20 MB.
 
 - Every object has two files, named after its id: `pink-bo-peep.mp4` (1920 x 1080) and `pink-bo-peep-720.mp4` (1280 x 720, used on phones and slow connections). H.264, 30 fps, no audio track.
-- To replace a film, push the new files to that level's branch under the same names, then open `https://purge.jsdelivr.net/gh/ABMvisual/eyespy3d@popup-videos-level-NN/<file name>` for each one.
+- To replace a film, push the new files to that level's branch under the same names, then put the branch's new commit id in `FILM_VERSIONS` in `mashup_es3d.js`. Asking for an exact version means players never get an out-of-date copy.
 - Objects without a film are listed in `NO_FILM`; `FILMS_ON` switches all films off.
 - The photo stays underneath, so a missing, blocked, or slow film leaves the popup as it was. Players using reduced motion see photos only.
 
