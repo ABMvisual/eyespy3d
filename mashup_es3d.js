@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4025';
+  const VERSION = 'V4026';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -1819,7 +1819,7 @@
   // A silent film laid over the popup photo. The photo stays underneath the
   // whole time, so if a film is missing, blocked or slow, the popup is simply
   // the photo it always was.
-  const FILM_PATIENCE = 6000; // ms to wait for a film before leaving the photo up
+  const FILM_PATIENCE = 20000; // ms to wait for a film before leaving the photo up
   const filmCache = {};       // address -> blob address, for the current level only
   let filmQueue = 0;
   let stopFilm = null;
@@ -1875,7 +1875,9 @@
     video.preload = 'auto';
     video.src = filmCache[url] || url;
 
-    // Keep the film on the photo's exact box, whatever size the popup is.
+    // Keep the film on the photo's exact box. Checked on every frame, because
+    // MPEmbed goes on moving the photo after the popup has opened (the title
+    // bar pushes it down, for one).
     const fit = () => {
       const host = video.offsetParent;
       if (!host || !img.isConnected) return;
@@ -1889,15 +1891,17 @@
       place('width', box.width / scaleX);
       place('height', box.height / scaleY);
     };
-    const watcher = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    const follow = () => {
+      if (stopFilm !== stop) return;
+      if (!video.isConnected && img.isConnected) img.insertAdjacentElement('afterend', video);
+      fit();
+      requestAnimationFrame(follow);
+    };
     let patience = 0;
     const stop = () => {
       if (stopFilm !== stop) return;
       stopFilm = null;
       clearTimeout(patience);
-      if (watcher) watcher.disconnect();
-      window.removeEventListener('resize', fit);
-      img.removeEventListener('load', fit);
       video.pause();
       video.removeAttribute('src');
       video.load();
@@ -1918,10 +1922,7 @@
       });
     }
     img.insertAdjacentElement('afterend', video);
-    fit();
-    if (watcher) watcher.observe(img);
-    window.addEventListener('resize', fit);
-    img.addEventListener('load', fit);
+    follow();
     const started = video.play();
     if (started && started.catch) started.catch(stop);
   }
