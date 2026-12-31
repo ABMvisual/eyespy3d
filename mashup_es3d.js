@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4027';
+  const VERSION = 'V4028';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -65,18 +65,18 @@
     'afe4dfa82607', // level 3
     '6140284bb601', // level 4
     'e5e8402c991f', // level 5
-    'ba6f2d35f6f3', // level 6
-    '709d809fff72', // level 7
+    '319cc72e1093', // level 6
+    'fd63bbeb6527', // level 7
     '151b2716d027', // level 8
     '8834078012a8', // level 9
     '2489776d68f9', // level 10
     '5020a756f056', // level 11
-    'b743ee43ad7e', // level 12
-    '21ac2c1e71d9', // level 13
+    'b86629937638', // level 12
+    '8653ea2c29ed', // level 13
     '086b63cf6814', // level 14
   ];
   // Objects with no film yet: their popup keeps the photo.
-  const NO_FILM = ['wooden goanna', 'unarmed man'];
+  const NO_FILM = [];
   // Films that end on an empty screen: these fade back to the photo.
   const FILM_ENDS_ON_PHOTO = ['a crow in the bag'];
   const SAVE_KEY = 'es3d_save_v1';
@@ -87,7 +87,7 @@
   // CONTENT
   // Riddle wording, and which words are marked as objects, are copied word
   // for word from the riddle discs on the floor, which the recordings follow.
-  // hint  = first hint, elaborates on the riddle
+  // hint  = first hint, written by Michael (leave '' to skip that step)
   // where = second hint, roughly where to look (leave '' to skip that step)
   // The last hint always names the item. Nothing is ever found for the player.
   // ---------------------------------------------------------------------------
@@ -99,137 +99,137 @@
       sweep: 'cwckxx365uimbeqk6ngp0t5ud', clue: 'pink bopeep.mp3',
       riddle: 'The {pink bo-peep|pink Bo-Peep} has lost her sheep, and {two white cows|two white cows} have taken over, {yourself|the front is silver and the back is brown}, once you find yourself, it\u2019s time to move around',
       items: [
-        { id: 'pink bo-peep', name: 'Pink Bo-Peep', photo: 'pink bopeep.jpeg', hint: 'A shepherdess with no flock, dressed in pink.', where: 'On the shelf, just below the two white cows.' },
-        { id: 'two white cows', name: 'Two white cows', hint: 'Where the sheep should be, a pair of pale cattle stand instead.', where: 'Directly above the Pink Bo-Peep.' },
-        { id: 'yourself', name: 'Yourself', reveal: 'It is you, in the mirror.', hint: 'Silver at the front, brown at the back, and you are in it. What shows you your own face?', where: 'Across the room from the Pink Bo-Peep, on the table.' }
+        { id: 'pink bo-peep', name: 'Pink Bo-Peep', photo: 'pink bopeep.jpeg', hint: '', where: 'On the shelf, just below the two white cows.' },
+        { id: 'two white cows', name: 'Two white cows', hint: '', where: 'Directly above the Pink Bo-Peep.' },
+        { id: 'yourself', name: 'Yourself', reveal: 'It is you, in the mirror.', hint: '', where: 'Across the room from the Pink Bo-Peep, on the table.' }
       ]
     },
     {
       sweep: 'ep98q9hxumexd83q38p12k4xc', clue: 'bowl of plastic fruit.mp3',
       riddle: 'From a {plastic fruit|bowl of plastic fruit}, to a {decongestant cough elixir|decongestant cough elixir}, if nothing else has worked, maybe a {pineapple sunday|Pineapple Sunday} will fix ya?',
       items: [
-        { id: 'plastic fruit', name: 'Bowl of plastic fruit', hint: 'It looks good enough to eat, but none of it is real.', where: 'On the table beside the mirror.' },
-        { id: 'decongestant cough elixir', name: 'Decongestant cough elixir', hint: 'An old advertisement for medicine for a blocked nose and a tickly throat.', where: 'On the wall next to the mirror.' },
-        { id: 'pineapple sunday', name: 'Pineapple Sunday', hint: 'A sweet treat with a tropical name, spelled like the day of the week.', where: 'On the wall opposite the decongestant cough elixir.' }
+        { id: 'plastic fruit', name: 'Bowl of plastic fruit', hint: '', where: 'On the table beside the mirror.' },
+        { id: 'decongestant cough elixir', name: 'Decongestant cough elixir', hint: '', where: 'On the wall next to the mirror.' },
+        { id: 'pineapple sunday', name: 'Pineapple Sunday', hint: '', where: 'On the wall opposite the decongestant cough elixir.' }
       ]
     },
     {
       sweep: 't3si6z3gnc6ix4qh6cgmtgnfa', clue: 'Aztec chocolate.mp3',
       riddle: 'Should you put the box of {aztec chocolate|Aztec chocolate}, or the {atomic coffee|explosive coffee maker}, for the kid to enjoy, in the {royal perambulator|royal perambulator}?',
       items: [
-        { id: 'aztec chocolate', name: 'Aztec chocolate', hint: 'A box of something sweet, named after an ancient Mexican empire.', where: 'On the fourth shelf.' },
-        { id: 'atomic coffee', name: 'Atomic coffee maker', hint: 'The riddle says explosive. The maker’s name comes from the nuclear age.', where: 'On the floor, to the left of the shelf.' },
-        { id: 'royal perambulator', name: 'Royal perambulator', hint: 'A perambulator is a pram. This one is fit for a prince or princess.', where: 'Opposite the shelf.' }
+        { id: 'aztec chocolate', name: 'Aztec chocolate', hint: '', where: 'On the fourth shelf.' },
+        { id: 'atomic coffee', name: 'Atomic coffee maker', hint: '', where: 'On the floor, to the left of the shelf.' },
+        { id: 'royal perambulator', name: 'Royal perambulator', hint: '', where: 'Opposite the shelf.' }
       ]
     },
     {
       sweep: '2cngsqh5q4t1ep85y5ky0h49d', clue: 'crowin the bag.mp3',
       riddle: 'We all know a {a crow in the bag|crow in the bag}, is worth a {a hand in two|hand in two}, but would {vitreous china|vitreous china} (when played on a {musical tyre|musical tyre}) sound like a loo?',
       items: [
-        { id: 'a crow in the bag', name: 'A crow in the bag', hint: 'A black bird that has ended up inside a bag.', where: 'On a Coke cooler in the hallway.' },
-        { id: 'a hand in two', name: 'A hand in two', hint: 'The old saying about a bird in the hand has been twisted. Look for a hand, and count to two.', where: 'On the corner of the crockery shelf.' },
-        { id: 'vitreous china', name: 'Vitreous china', hint: 'The glazed ceramic that toilets and basins are made from. The “loo” is your clue.', where: 'Behind glass, on the fourth shelf of the first bay in the aluminium cupboard.' },
-        { id: 'musical tyre', name: 'Musical tyre', hint: 'Something round like a tyre that can carry a tune.', where: 'On a wooden table, opposite the crockery shelf.' }
+        { id: 'a crow in the bag', name: 'A crow in the bag', hint: '', where: 'On a Coke cooler in the hallway.' },
+        { id: 'a hand in two', name: 'A hand in two', hint: '', where: 'On the corner of the crockery shelf.' },
+        { id: 'vitreous china', name: 'Vitreous china', hint: '', where: 'Behind glass, on the fourth shelf of the first bay in the aluminium cupboard.' },
+        { id: 'musical tyre', name: 'Musical tyre', hint: '', where: 'On a wooden table, opposite the crockery shelf.' }
       ]
     },
     {
       sweep: '66yna1yh5e2ig14bmzzf1sn2c', clue: 'hanimex.mp3',
       riddle: 'Do you have any idea what {Hanimexs Movielux|Hanimex\u2019s Movielux}, the {argus previewer|Argus PreViewer}, {scotts mower maker|Scott\u2019s Mower Maker}, and a {porcelain lobster|Porcelain Lobster} have in common?',
       items: [
-        { id: 'Hanimexs Movielux', name: 'Hanimex’s Movielux', hint: 'Home movie gear from the days of film. Look for the Hanimex name.', where: 'On the middle wooden box, on top of the camera shelf.' },
-        { id: 'argus previewer', name: 'Argus PreViewer', hint: 'A small viewer for checking slides before the show. Look for the Argus name.', where: 'Around the middle of the camera cabinet.' },
-        { id: 'scotts mower maker', name: 'Scott’s Mower Maker', hint: 'Something for the lawn, with Scott’s name on it.', where: 'On the wall, to the right of Hanimex\u2019s Movielux.' },
-        { id: 'porcelain lobster', name: 'Porcelain lobster', hint: 'A shellfish that will never see a pot, because it is made of china.', where: 'At the bottom of the wooden cabinet, diagonally opposite the camera cabinet.' }
+        { id: 'Hanimexs Movielux', name: 'Hanimex’s Movielux', hint: '', where: 'On the middle wooden box, on top of the camera shelf.' },
+        { id: 'argus previewer', name: 'Argus PreViewer', hint: '', where: 'Around the middle of the camera cabinet.' },
+        { id: 'scotts mower maker', name: 'Scott’s Mower Maker', hint: '', where: 'On the wall, to the right of Hanimex\u2019s Movielux.' },
+        { id: 'porcelain lobster', name: 'Porcelain lobster', hint: '', where: 'At the bottom of the wooden cabinet, diagonally opposite the camera cabinet.' }
       ]
     },
     {
       sweep: '3hdk0cskxw0apbr2iw8016htb', clue: 'wall climbing baby.mp3',
       riddle: 'Watch the {wall climbing baby|wall climbing baby} as they play {hide and seek|hide and seek}, searching for the {barley|barley} and some {some flumis|Flumi\u2019s} to put them to sleep',
       items: [
-        { id: 'wall climbing baby', name: 'Wall climbing baby', hint: 'A little one who has left the floor and is heading up the wall.', where: 'On top of the cabinet, above the Flumi\u2019s sign.' },
-        { id: 'hide and seek', name: 'Hide and seek', hint: 'Someone here is hiding, or counting. Look for the game being played.', where: 'In the bottom right-hand corner of the cabinet, next to the Flumi\u2019s sign.' },
-        { id: 'barley', name: 'Barley', photo: 'barley.jpg', hint: 'A grain you might find in soup or a soothing drink. Look for the word on a label.', where: 'In the same cabinet as hide and seek.' },
-        { id: 'some flumis', name: 'Some Flumi’s', hint: 'An unusual name on a packet. The riddle says they help with sleep.', where: 'Down and to the right of the barley, at about 45 degrees, towards hide and seek.' }
+        { id: 'wall climbing baby', name: 'Wall climbing baby', hint: '', where: 'On top of the cabinet, above the Flumi\u2019s sign.' },
+        { id: 'hide and seek', name: 'Hide and seek', hint: '', where: 'In the bottom right-hand corner of the cabinet, next to the Flumi\u2019s sign.' },
+        { id: 'barley', name: 'Barley', photo: 'barley.jpg', hint: '', where: 'In the same cabinet as hide and seek.' },
+        { id: 'some flumis', name: 'Some Flumi’s', hint: '', where: 'Down and to the right of the barley, at about 45 degrees, towards hide and seek.' }
       ]
     },
     {
       sweep: 'r7sd2g426fhbfa2wdh5dfxy5d', clue: 'an odd purves terms.mp3',
       riddle: 'A {a pair of old jugs|pair of old jugs}, an {odd purves terms|odd purves terms}, a {a third more time|third more time}, and a {round thing|round thing that serves}',
       items: [
-        { id: 'a pair of old jugs', name: 'A pair of old jugs', hint: 'Two pourers that have seen better days, side by side.', where: 'Third shelf up, in the cabinet to the left of the clock.' },
-        { id: 'odd purves terms', name: 'An odd Purves terms', hint: 'Look for the name Purves in print.', where: 'Written on the Bridge Estate sign, to the right of the clock and the solar cabinet.' },
-        { id: 'a third more time', name: 'A third more time', hint: 'Something here promises a third extra. Think about what measures time.', where: '' },
-        { id: 'round thing', name: 'A round thing', hint: 'It is circular and made for serving.', where: '' }
+        { id: 'a pair of old jugs', name: 'A pair of old jugs', hint: '', where: 'Third shelf up, in the cabinet to the left of the clock.' },
+        { id: 'odd purves terms', name: 'An odd Purves terms', hint: '', where: 'Written on the Bridge Estate sign, to the right of the clock and the solar cabinet.' },
+        { id: 'a third more time', name: 'A third more time', hint: '', where: '' },
+        { id: 'round thing', name: 'A round thing', hint: '', where: '' }
       ]
     },
     {
       sweep: '20qckty5qi20t39838cq274rc', clue: '',
       riddle: '{three wooden discs|Three wooden discs} are not floating for certain, but {australia in stitches|Australia is in stitches} across from a {cat in a turban|cat in a turban}',
       items: [
-        { id: 'three wooden discs', name: 'Three wooden discs', hint: 'Count three flat circles made of timber.', where: 'To the left of the lamp, which is to the left of the typewriter.' },
-        { id: 'australia in stitches', name: 'Australia in stitches', aliases: ['embroidered australia'], hint: 'The shape of the country, made with needle and thread.', where: 'On the right shoulder of the jacket on the mannequin.' },
-        { id: 'cat in a turban', name: 'Cat in a turban', hint: 'A feline wearing unusual headwear.', where: 'In the cabinet opposite the typewriter, directly to the right of the painting.' }
+        { id: 'three wooden discs', name: 'Three wooden discs', hint: '', where: 'To the left of the lamp, which is to the left of the typewriter.' },
+        { id: 'australia in stitches', name: 'Australia in stitches', aliases: ['embroidered australia'], hint: '', where: 'On the right shoulder of the jacket on the mannequin.' },
+        { id: 'cat in a turban', name: 'Cat in a turban', hint: '', where: 'In the cabinet opposite the typewriter, directly to the right of the painting.' }
       ]
     },
     {
       sweep: 'dy113u49qt5s7y38ms7ibmd9b', clue: 'she disinterestedly sat.mp3',
       riddle: 'On fine velvet, {she disinterestedly sat|she disinterestedly sat}, while below {two chambermen|two chambermen chatted}, opposing the {picked pack|pack}',
       items: [
-        { id: 'she disinterestedly sat', name: 'She disinterestedly sat', hint: 'A woman seated on velvet, looking thoroughly bored.', where: 'The painting on the wall, behind the light fixture.' },
-        { id: 'two chambermen', name: 'Two chambermen', hint: 'They sound like servants, but this pair is the kind once kept under the bed.', where: 'Under the wooden table at the end of the row.' },
-        { id: 'picked pack', name: 'The picked pack', hint: 'Opposite the chatting pair, look for a pack.', where: 'On the floor, at the other end of the row from the two chambermen.' }
+        { id: 'she disinterestedly sat', name: 'She disinterestedly sat', hint: '', where: 'The painting on the wall, behind the light fixture.' },
+        { id: 'two chambermen', name: 'Two chambermen', hint: '', where: 'Under the wooden table at the end of the row.' },
+        { id: 'picked pack', name: 'The picked pack', hint: '', where: 'On the floor, at the other end of the row from the two chambermen.' }
       ]
     },
     {
       sweep: 'rxgziepm3g4e0fgdgnwwk6efd', clue: '',
       riddle: 'The {viking preserve|Viking preserves}, and {two box of confetti|two box of confetti}, a {drinking urn|drinking urn}, and {confetti|one more confetti}',
       items: [
-        { id: 'viking preserve', name: 'Viking preserves', hint: 'Something preserved in a jar or tin, with a Norse name on it.', where: 'On the red carpet, at the bottom of the cabinet.' },
-        { id: 'two box of confetti', name: 'Two box of confetti', hint: 'Party paper for throwing, two boxes together.', where: 'To the right of the gramophone horn.' },
-        { id: 'drinking urn', name: 'Drinking urn', hint: 'A large vessel for serving drinks to a crowd.', where: 'Opposite the gramophone, to the left of the grandfather clock.' },
-        { id: 'confetti', name: 'Confetti', hint: 'The same party paper again, on its own this time.', where: 'Below the red lantern, on top of the cabinet to the left of the gramophone.' }
+        { id: 'viking preserve', name: 'Viking preserves', hint: '', where: 'On the red carpet, at the bottom of the cabinet.' },
+        { id: 'two box of confetti', name: 'Two box of confetti', hint: '', where: 'To the right of the gramophone horn.' },
+        { id: 'drinking urn', name: 'Drinking urn', hint: '', where: 'Opposite the gramophone, to the left of the grandfather clock.' },
+        { id: 'confetti', name: 'Confetti', hint: '', where: 'Below the red lantern, on top of the cabinet to the left of the gramophone.' }
       ]
     },
     {
       sweep: 'w2bre69ufwyaywn11ch032aaa', clue: '',
       riddle: 'As the {eagle|Eagle soars}, and {beatles|Beatles cascade}, a {gnome all alone|lone gnome} spies a {blue hand|shiny blue hand holding a cone}, he might make his home',
       items: [
-        { id: 'eagle', name: 'Eagle', hint: 'A bird of prey with its wings spread.', where: 'In the glass cabinet, on the top shelf, with a small wooden cabinet directly above.' },
-        { id: 'beatles', name: 'Beatles', hint: 'Spelled like the band, not the insect.', where: 'On a small wooden shelf, next to the large red pot.' },
-        { id: 'gnome all alone', name: 'Gnome all alone', hint: 'A small garden character standing all by himself.', where: 'On the bottom shelf, directly below the Eagle.' },
-        { id: 'blue hand', name: 'Blue hand', hint: 'A glossy hand in an unexpected colour, holding something cone-shaped.', where: 'Second shelf up, in the cabinet directly opposite the gnome.' }
+        { id: 'eagle', name: 'Eagle', hint: '', where: 'In the glass cabinet, on the top shelf, with a small wooden cabinet directly above.' },
+        { id: 'beatles', name: 'Beatles', hint: '', where: 'On a small wooden shelf, next to the large red pot.' },
+        { id: 'gnome all alone', name: 'Gnome all alone', hint: '', where: 'On the bottom shelf, directly below the Eagle.' },
+        { id: 'blue hand', name: 'Blue hand', hint: '', where: 'Second shelf up, in the cabinet directly opposite the gnome.' }
       ]
     },
     {
       sweep: 'dimg015tts6u2b30hh0pndaqd', clue: '',
       riddle: 'The {mock ducks|flock of mock ducks} hang out far from the {wooden goanna|wooden goanna}, and halfway across, an {unarmed man|unarmed man wears a red bandana}',
       items: [
-        { id: 'mock ducks', name: 'Mock ducks', hint: 'A group of birds that aren’t the real thing.', where: 'On the wall behind Phil.' },
-        { id: 'wooden goanna', name: 'Wooden goanna', hint: 'An Australian lizard carved from timber, a long way from the ducks.', where: 'On the floor.' },
-        { id: 'unarmed man', name: 'Unarmed man', hint: 'Halfway between the ducks and the lizard, a man in a red bandana is missing something.', where: 'On a small wooden cabinet in the hallway, below the Sons of Australia poster.' }
+        { id: 'mock ducks', name: 'Mock ducks', hint: '', where: 'On the wall behind Phil.' },
+        { id: 'wooden goanna', name: 'Wooden goanna', hint: '', where: 'On the floor.' },
+        { id: 'unarmed man', name: 'Unarmed man', hint: '', where: 'On a small wooden cabinet in the hallway, below the Sons of Australia poster.' }
       ]
     },
     {
       sweep: 'iwaxrd4g1gki6i64y6dk1iuhd', clue: '',
       riddle: 'Whose {whose head|head} is that, to the left of the {hat|hat}, to the right of the {runners|runners}, above the {the plugs|plugs}, in front of the {the hugs|hugs}?',
       items: [
-        { id: 'whose head', name: 'Whose head', hint: 'A head with no body, sitting on top of a stick.', where: 'Down the hallway, heading away from the front door.' },
-        { id: 'hat', name: 'Hat', hint: 'Headwear on a stick of its own.', where: 'To the right of the head.' },
-        { id: 'runners', name: 'Runners', hint: 'Sports shoes, just to the left of the mystery head.', where: 'Top right of the shelf to the left of the hat.' },
-        { id: 'the plugs', name: 'The plugs', hint: 'Look below the head for a set of plugs.', where: 'On the floor below the hat.' },
-        { id: 'the hugs', name: 'The hugs', hint: 'Behind the head, someone is having a cuddle.', where: 'On the small shelf opposite the wooden shelf with the runners on it.' }
+        { id: 'whose head', name: 'Whose head', hint: '', where: 'Down the hallway, heading away from the front door.' },
+        { id: 'hat', name: 'Hat', hint: '', where: 'To the right of the head.' },
+        { id: 'runners', name: 'Runners', hint: '', where: 'Top right of the shelf to the left of the hat.' },
+        { id: 'the plugs', name: 'The plugs', hint: '', where: 'On the floor below the hat.' },
+        { id: 'the hugs', name: 'The hugs', hint: '', where: 'On the small shelf opposite the wooden shelf with the runners on it.' }
       ]
     },
     {
       sweep: 'aty78ze3y9ddyg8702gmncdma', clue: '',
       riddle: 'When I {dimboola|rowed from Dimboola}, to {egypt etc|Egypt etc}, I wore my {akubra|Akubra} and spied a {tiger|tiger}, a {butterfly|butterfly}, and {horse head|horse head} to end it',
       items: [
-        { id: 'dimboola', name: 'Dimboola', hint: 'A town in western Victoria. Look for its name in a newspaper clipping.', where: 'To the right of the table in front of the two wooden shelves.' },
-        { id: 'egypt etc', name: 'Egypt etc', hint: 'Pyramids, pharaohs and more. Look for the land of the Nile.', where: 'On the second shelf, opposite Dimboola.' },
-        { id: 'akubra', name: 'Akubra', hint: 'The classic Australian bush hat.', where: 'On the red case, to the right of the cross-stitch frame.' },
-        { id: 'tiger', name: 'Tiger', hint: 'A big cat with stripes.', where: 'On the wall below the fish paintings, to the left.' },
-        { id: 'butterfly', name: 'Butterfly', hint: 'Delicate wings, pinned or painted.', where: 'Next to the Scotch pendant.' },
-        { id: 'horse head', name: 'Horse head', hint: 'Just the head of a horse, not the whole animal.', where: 'On the wall, directly above where the two wooden shelves join.' }
+        { id: 'dimboola', name: 'Dimboola', hint: '', where: 'To the right of the table in front of the two wooden shelves.' },
+        { id: 'egypt etc', name: 'Egypt etc', hint: '', where: 'On the second shelf, opposite Dimboola.' },
+        { id: 'akubra', name: 'Akubra', hint: '', where: 'On the red case, to the right of the cross-stitch frame.' },
+        { id: 'tiger', name: 'Tiger', hint: '', where: 'On the wall below the fish paintings, to the left.' },
+        { id: 'butterfly', name: 'Butterfly', hint: '', where: 'Next to the Scotch pendant.' },
+        { id: 'horse head', name: 'Horse head', hint: '', where: 'On the wall, directly above where the two wooden shelves join.' }
       ]
     }
   ];
@@ -1289,7 +1289,8 @@
   }
 
   function hintSteps(item) {
-    const steps = [{ label: 'A nudge', text: item.hint }];
+    const steps = [];
+    if (item.hint) steps.push({ label: 'A nudge', text: item.hint });
     if (item.where) steps.push({ label: 'Where to look', text: item.where });
     steps.push({ label: 'What it is', text: item.reveal || item.name + '.' });
     return steps;
