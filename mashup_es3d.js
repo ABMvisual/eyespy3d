@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4031)
+// EYE SPY 3D - ENGINE (V4032)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4031';
+  const VERSION = 'V4032';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -710,9 +710,16 @@
       position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; width: min(31em, calc(100vw - 20px));
       padding: 0.6em 0.8em 0.7em; pointer-events: auto;
     }
-    #es3d-status { display: flex; justify-content: space-between; align-items: baseline; gap: 0.7em; font-weight: 700; }
-    #es3d-timer { font-variant-numeric: tabular-nums; }
-    #es3d-bar { height: 0.5em; margin: 0.45em 0; background: var(--es-track); border-radius: 0.25em; overflow: hidden; }
+    /* Objects found and the clock are the two numbers players check most, so
+       they are the biggest things in the panel, each under its own label. */
+    #es3d-status { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.4em 0.8em; }
+    .es3d-tally { display: flex; flex-direction: column; line-height: 1.05; white-space: nowrap; }
+    .es3d-tally b { font-size: 0.8em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.2em; }
+    .es3d-tally span { font-size: 1.35em; font-weight: 800; }
+    .es3d-tally.es3d-big span { font-size: 2.1em; color: var(--es-accent); font-variant-numeric: tabular-nums; }
+    .es3d-tally small { font-size: 0.6em; font-weight: 700; color: var(--es-text); }
+    #es3d-time-box { text-align: right; }
+    #es3d-bar { height: 0.6em; margin: 0.5em 0 0.55em; background: var(--es-track); border-radius: 0.25em; overflow: hidden; }
     #es3d-bar-fill { height: 100%; width: 0; background: var(--es-accent); transition: width 0.4s ease; }
     #es3d-riddle {
       display: block; width: 100%; padding: 0; margin: 0; text-align: left; background: none; border: none; color: var(--es-text);
@@ -934,7 +941,11 @@
       '<button type="button" data-act="' + act + '" title="' + hint + '" aria-label="' + hint + '">' + icon(iconName) + '<span>' + label + '</span></button>';
     ui.hud = el('div', 'es3d-hud', `
       <div id="es3d-top" class="es3d-card">
-        <div id="es3d-status"><span id="es3d-level"></span><span id="es3d-count"></span><span id="es3d-timer">00:00</span></div>
+        <div id="es3d-status">
+          <div class="es3d-tally"><b>Level</b><span id="es3d-level"></span></div>
+          <div class="es3d-tally es3d-big"><b>Found</b><span id="es3d-count"></span></div>
+          <div class="es3d-tally es3d-big" id="es3d-time-box"><b>Time</b><span id="es3d-timer">00:00</span></div>
+        </div>
         <div id="es3d-bar"><div id="es3d-bar-fill"></div></div>
         <button id="es3d-riddle" type="button" aria-label="Riddle, tap to shrink or expand"></button>
         <div id="es3d-slots"></div>
@@ -1251,8 +1262,8 @@
     if (!inGame) return;
 
     const level = LEVELS[state.levelIndex];
-    document.getElementById('es3d-level').textContent = level ? 'Level ' + (state.levelIndex + 1) + ' of ' + LEVELS.length : 'The end';
-    document.getElementById('es3d-count').textContent = foundCount() + ' / ' + TOTAL_ITEMS + ' found';
+    document.getElementById('es3d-level').textContent = level ? (state.levelIndex + 1) + ' of ' + LEVELS.length : 'End';
+    document.getElementById('es3d-count').innerHTML = foundCount() + '<small> of ' + TOTAL_ITEMS + '</small>';
     document.getElementById('es3d-bar-fill').style.width = (100 * foundCount() / TOTAL_ITEMS) + '%';
     document.getElementById('es3d-timer').textContent = formatTime(state.elapsedMs);
 
