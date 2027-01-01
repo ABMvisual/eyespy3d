@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4024)
+// EYE SPY 3D - ENGINE (V4029)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4028';
+  const VERSION = 'V4029';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -60,20 +60,20 @@
   const FILMS_ON = true;
   const FILM_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@';
   const FILM_VERSIONS = [
-    '99350de61f15', // level 1
-    '43f52107fb90', // level 2
-    'afe4dfa82607', // level 3
-    '6140284bb601', // level 4
-    'e5e8402c991f', // level 5
-    '319cc72e1093', // level 6
-    'fd63bbeb6527', // level 7
-    '151b2716d027', // level 8
-    '8834078012a8', // level 9
-    '2489776d68f9', // level 10
-    '5020a756f056', // level 11
-    'b86629937638', // level 12
-    '8653ea2c29ed', // level 13
-    '086b63cf6814', // level 14
+    '91a924e08a7a', // level 1
+    '9dc972b9306c', // level 2
+    'ab50328d09f5', // level 3
+    '75f9a4a04a7c', // level 4
+    '250210bb0655', // level 5
+    '27745b61dfaa', // level 6
+    '3e36c83c747a', // level 7
+    'a324b493c234', // level 8
+    '4313b17b87b1', // level 9
+    '71d83e8ea8ec', // level 10
+    'd22cefc24913', // level 11
+    '1c8b81347097', // level 12
+    '6db6b9648d17', // level 13
+    '0fc251aac49b', // level 14
   ];
   // Objects with no film yet: their popup keeps the photo.
   const NO_FILM = [];
@@ -1088,6 +1088,7 @@
     }
     state.name = name;
     state.started = true;
+    preloadFilms(state.levelIndex);
     ui.welcome.remove();
     ui.loading.classList.remove('es3d-hidden');
     checkReadyToReveal();
@@ -1840,8 +1841,7 @@
   // whole time, so if a film is missing, blocked or slow, the popup is simply
   // the photo it always was.
   const FILM_PATIENCE = 20000; // ms to wait for a film before leaving the photo up
-  const filmCache = {};       // address -> blob address, for the current level only
-  let filmQueue = 0;
+  const filmCache = {};       // address -> blob address, for this level and the next
   let stopFilm = null;
 
   function filmSlug(id) {
@@ -1860,24 +1860,53 @@
     return FILM_BASE + FILM_VERSIONS[levelIndex] + '/' + filmSlug(item.id) + (small ? '-720' : '') + '.mp4';
   }
 
-  // Fetch the level's films one after another while the player is looking
-  // around, so each starts the moment its object is clicked.
-  async function preloadFilms(levelIndex) {
-    const turn = ++filmQueue;
-    Object.keys(filmCache).forEach((url) => { URL.revokeObjectURL(filmCache[url]); delete filmCache[url]; });
-    const level = LEVELS[levelIndex];
-    if (!FILMS_ON || !level || reducedMotion() || slowConnection()) return;
-    for (const item of level.items) {
-      const url = filmUrl(levelIndex, item);
-      if (!url || state.found[item.id]) continue;
-      try {
-        const reply = await fetch(url);
-        const blob = reply.ok ? await reply.blob() : null;
-        if (turn !== filmQueue) return;
-        if (blob) filmCache[url] = URL.createObjectURL(blob);
-      } catch (e) {}
-      if (turn !== filmQueue) return;
+  // Fetch the level's films while the player is looking around, two at a
+  // time, so each starts the moment its object is clicked. When they are all
+  // in, the next level's films follow, so they are ready on arrival. Called
+  // when the player presses start, too, for the level they are about to enter.
+  const filmLoads = new Map(); // address -> download under way
+  let filmWaiting = [];
+  function pumpFilms() {
+    while (filmLoads.size < 2 && filmWaiting.length) {
+      const url = filmWaiting.shift();
+      const load = new AbortController();
+      filmLoads.set(url, load);
+      fetch(url, { signal: load.signal })
+        .then((reply) => (reply.ok ? reply.blob() : null))
+        .then((blob) => { if (blob && filmLoads.get(url) === load) filmCache[url] = URL.createObjectURL(blob); })
+        .catch(() => {})
+        .then(() => {
+          if (filmLoads.get(url) === load) filmLoads.delete(url);
+          pumpFilms();
+        });
     }
+  }
+
+  function dropFilmLoads(keep) {
+    filmWaiting = [];
+    filmLoads.forEach((load, url) => {
+      if (keep.includes(url)) return;
+      filmLoads.delete(url);
+      load.abort();
+    });
+  }
+
+  function preloadFilms(levelIndex) {
+    if (!FILMS_ON || reducedMotion() || slowConnection()) { dropFilmLoads([]); return; }
+    const wanted = [];
+    [levelIndex, levelIndex + 1].forEach((index) => {
+      const level = LEVELS[index];
+      if (level) level.items.forEach((item) => {
+        const url = filmUrl(index, item);
+        if (url && !state.found[item.id]) wanted.push(url);
+      });
+    });
+    dropFilmLoads(wanted);
+    Object.keys(filmCache).forEach((url) => {
+      if (!wanted.includes(url)) { URL.revokeObjectURL(filmCache[url]); delete filmCache[url]; }
+    });
+    filmWaiting = wanted.filter((url) => !filmCache[url] && !filmLoads.has(url));
+    pumpFilms();
   }
 
   function playFilm(item, img) {
@@ -1894,6 +1923,10 @@
     video.setAttribute('aria-hidden', 'true');
     video.disableRemotePlayback = true;
     video.preload = 'auto';
+    // Clicked before its film had arrived: give this one the whole connection,
+    // and carry on with the others when its popup closes.
+    const early = !filmCache[url];
+    if (early) dropFilmLoads([]);
     video.src = filmCache[url] || url;
 
     // Keep the film on the photo's exact box. Checked on every frame, because
@@ -1927,6 +1960,7 @@
       video.removeAttribute('src');
       video.load();
       video.remove();
+      if (early && state.phase === 'playing') preloadFilms(state.levelIndex);
     };
     stopFilm = stop;
     patience = setTimeout(stop, FILM_PATIENCE);
