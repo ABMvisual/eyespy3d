@@ -718,7 +718,8 @@
     .es3d-tally span { font-size: 1.35em; font-weight: 800; }
     .es3d-tally.es3d-big span { font-size: 2.1em; color: var(--es-accent); font-variant-numeric: tabular-nums; }
     .es3d-tally small { font-size: 0.6em; font-weight: 700; color: var(--es-text); }
-    #es3d-time-box { text-align: right; margin-left: auto; }
+    .es3d-tally.es3d-big { margin-left: auto; }
+    #es3d-time-box { text-align: right; }
     @media (max-width: 560px) { #es3d-status { column-gap: 0.45em; } .es3d-tally span { font-size: 1.2em; } .es3d-tally.es3d-big span { font-size: 1.95em; } }
     #es3d-bar { height: 0.6em; margin: 0.5em 0 0.55em; background: var(--es-track); border-radius: 0.25em; overflow: hidden; }
     #es3d-bar-fill { height: 100%; width: 0; background: var(--es-accent); transition: width 0.4s ease; }
