@@ -39,11 +39,7 @@ Each object's popup plays a short silent film over its photo, then holds on the 
 
 - **Website:** the Eye Spy 3D page on abmvisual.com should be purely about the game and its AVCon Indie Games Room feature. It is original IP shared freely with anyone who wants to play, not a promotion for ABM Visual's services. A separate case study can cover the technology and how it was applied.
 - **Backend:** deploy `backend/leaderboard.gs` and put its web app URL in `BACKEND_URL`. Until then the leaderboard is per device and sign-ups are not stored.
-- **Hints:** proofread `HINTS.md`. Still open:
-  - Level 7: "a third more time" and "a round thing" have no location.
-  - Level 6, barley: the location note was unclear; it currently reads "In the same cabinet as hide and seek".
-  - Level 12, goanna: the note said "on the floor below the wooden goanna"; what is it below?
-  - About a dozen first hints (nudges) are guesses from the riddle wording.
+- **Hints:** all written and in the game. Popup titles use the riddle's highlighted words, set by the script, so the labels typed into MPEmbed no longer show. The name recordings still need checking against the names that changed.
 - **Riddle wording:** the floor discs are the master copy, because the recordings follow them. All 14 levels now match their discs word for word, including which words are highlighted. Level 14 uses "spied a tiger", as in the editable disc template.
 - **Design:** every visual change is shown as options and chosen before it is built. Settled: charcoal panels, cream text, plain sans-serif, and the Eye Spy 3D logo's lime as the accent. Open: swapping the round riddle discs in `nadirs/` into the tour, the logo on the title screen, and phone-framed or moving photos.
 - **Intro video:** to be replaced (`YOUTUBE_VIDEO_ID`).

@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4030)
+// EYE SPY 3D - ENGINE (V4031)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4030';
+  const VERSION = 'V4031';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -87,8 +87,9 @@
   // CONTENT
   // Riddle wording, and which words are marked as objects, are copied word
   // for word from the riddle discs on the floor, which the recordings follow.
-  // hint  = first hint, written by Michael (leave '' to skip that step)
+  // hint  = first hint, a nudge (leave '' to skip that step); *stars* = italics
   // where = second hint, roughly where to look (leave '' to skip that step)
+  // what  = third hint, what it actually is
   // The last hint always names the item. Nothing is ever found for the player.
   // ---------------------------------------------------------------------------
   const LOBBY_SWEEP = '7k4p5mu5f5eydt8h0f8cygptb';
@@ -99,137 +100,137 @@
       sweep: 'cwckxx365uimbeqk6ngp0t5ud', clue: 'pink bopeep.mp3',
       riddle: 'The {pink bo-peep|pink Bo-Peep} has lost her sheep, and {two white cows|two white cows} have taken over, {yourself|the front is silver and the back is brown}, once you find yourself, it\u2019s time to move around',
       items: [
-        { id: 'pink bo-peep', name: 'Pink Bo-Peep', photo: 'pink bopeep.jpeg', hint: '', where: 'On the shelf, just below the two white cows.' },
-        { id: 'two white cows', name: 'Two white cows', hint: '', where: 'Directly above the Pink Bo-Peep.' },
-        { id: 'yourself', name: 'Yourself', reveal: 'It is you, in the mirror.', hint: '', where: 'Across the room from the Pink Bo-Peep, on the table.' }
+        { id: 'pink bo-peep', name: 'Pink Bo-Peep', photo: 'pink bopeep.jpeg', hint: 'She lost her sheep', where: 'On the shelf, above the blue dinner set.', what: 'Porcelain figurine of a lady in a pink dress and bonnet.' },
+        { id: 'two white cows', name: 'Two white cows', hint: 'It’s not a trick', where: 'On the shelf over Bo-Peep.', what: 'A pair of white china cow figurines.' },
+        { id: 'yourself', name: 'The front is silver and the back is brown', hint: 'It’s *not* yourself you’re looking for', where: 'Across the room from the Pink Bo-Peep, on the table (between the lamps).', what: 'Oval tabletop mirror on a stand, with a wooden back.' }
       ]
     },
     {
       sweep: 'ep98q9hxumexd83q38p12k4xc', clue: 'bowl of plastic fruit.mp3',
       riddle: 'From a {plastic fruit|bowl of plastic fruit}, to a {decongestant cough elixir|decongestant cough elixir}, if nothing else has worked, maybe a {pineapple sunday|Pineapple Sunday} will fix ya?',
       items: [
-        { id: 'plastic fruit', name: 'Bowl of plastic fruit', hint: '', where: 'On the table beside the mirror.' },
-        { id: 'decongestant cough elixir', name: 'Decongestant cough elixir', hint: '', where: 'On the wall next to the mirror.' },
-        { id: 'pineapple sunday', name: 'Pineapple Sunday', hint: '', where: 'On the wall opposite the decongestant cough elixir.' }
+        { id: 'plastic fruit', name: 'Bowl of plastic fruit', hint: 'This is not a riddle', where: 'On the table beside the mirror.', what: 'A bowl of plastic fruit.' },
+        { id: 'decongestant cough elixir', name: 'Decongestant cough elixir', hint: 'It’s a poster', where: 'On the wall behind the mirror.', what: 'Nyal Decongestant Cough Elixir advertising poster.' },
+        { id: 'pineapple sunday', name: 'Pineapple Sunday', hint: 'The food, not the day', where: 'On the wall opposite the decongestant cough elixir, between the blue coat and Santa.', what: 'Printed sign reading “Pineapple Sundae”, above one for Strawberry Sundae.' }
       ]
     },
     {
       sweep: 't3si6z3gnc6ix4qh6cgmtgnfa', clue: 'Aztec chocolate.mp3',
       riddle: 'Should you put the box of {aztec chocolate|Aztec chocolate}, or the {atomic coffee|explosive coffee maker}, for the kid to enjoy, in the {royal perambulator|royal perambulator}?',
       items: [
-        { id: 'aztec chocolate', name: 'Aztec chocolate', hint: '', where: 'On the fourth shelf.' },
-        { id: 'atomic coffee', name: 'Atomic coffee maker', hint: '', where: 'On the floor, to the left of the shelf.' },
-        { id: 'royal perambulator', name: 'Royal perambulator', hint: '', where: 'Opposite the shelf.' }
+        { id: 'aztec chocolate', name: 'Aztec chocolate', hint: 'It’s in a vintage box', where: 'On the fourth shelf.', what: 'A Cadbury’s Mexican Chocolate box.' },
+        { id: 'atomic coffee', name: 'Explosive coffee maker', hint: 'Atomic Espresso', where: 'On the floor, to the left of the shelf.', what: 'Cardboard box for an Atomic espresso maker.' },
+        { id: 'royal perambulator', name: 'Royal perambulator', hint: 'Royal *blue*', where: 'Opposite the shelf.', what: 'Royal blue pram with a red frame.' }
       ]
     },
     {
       sweep: '2cngsqh5q4t1ep85y5ky0h49d', clue: 'crowin the bag.mp3',
       riddle: 'We all know a {a crow in the bag|crow in the bag}, is worth a {a hand in two|hand in two}, but would {vitreous china|vitreous china} (when played on a {musical tyre|musical tyre}) sound like a loo?',
       items: [
-        { id: 'a crow in the bag', name: 'A crow in the bag', hint: '', where: 'On a Coke cooler in the hallway.' },
-        { id: 'a hand in two', name: 'A hand in two', hint: '', where: 'On the corner of the crockery shelf.' },
-        { id: 'vitreous china', name: 'Vitreous china', hint: '', where: 'Behind glass, on the fourth shelf of the first bay in the aluminium cupboard.' },
-        { id: 'musical tyre', name: 'Musical tyre', hint: '', where: 'On a wooden table, opposite the crockery shelf.' }
+        { id: 'a crow in the bag', name: 'A crow in the bag', hint: 'Adelaide Crows', where: 'Next to a Coke sign in the hallway.', what: 'An Adelaide Football Club product in a plastic bag.' },
+        { id: 'a hand in two', name: 'A hand in two', hint: 'Sign language', where: 'On the corner of the crockery shelf.', what: 'A hand in two on a “Do not touch” sign in Chinese, with a hand crossed by a red line.' },
+        { id: 'vitreous china', name: 'Vitreous china', hint: 'Some toilet reading', where: 'Behind glass, on the fourth shelf of the first bay in the aluminium cupboard.', what: 'Mustard yellow ceramic toilet with Vitreous China in raised lettering.' },
+        { id: 'musical tyre', name: 'Musical tyre', hint: 'Needles won’t pop this tyre', where: 'On a wooden table, opposite the crockery shelf.', what: 'Vintage record player; the turntable mat is the musical “tyre”.' }
       ]
     },
     {
       sweep: '66yna1yh5e2ig14bmzzf1sn2c', clue: 'hanimex.mp3',
       riddle: 'Do you have any idea what {Hanimexs Movielux|Hanimex\u2019s Movielux}, the {argus previewer|Argus PreViewer}, {scotts mower maker|Scott\u2019s Mower Maker}, and a {porcelain lobster|Porcelain Lobster} have in common?',
       items: [
-        { id: 'Hanimexs Movielux', name: 'Hanimex’s Movielux', hint: '', where: 'On the middle wooden box, on top of the camera shelf.' },
-        { id: 'argus previewer', name: 'Argus PreViewer', hint: '', where: 'Around the middle of the camera cabinet.' },
-        { id: 'scotts mower maker', name: 'Scott’s Mower Maker', hint: '', where: 'On the wall, to the right of Hanimex\u2019s Movielux.' },
-        { id: 'porcelain lobster', name: 'Porcelain lobster', hint: '', where: 'At the bottom of the wooden cabinet, diagonally opposite the camera cabinet.' }
+        { id: 'Hanimexs Movielux', name: 'Hanimex’s Movielux', hint: 'Blue movies', where: 'On the middle wooden box, on top of the camera shelf.', what: 'Boxed Hanimex Movielux movie light.' },
+        { id: 'argus previewer', name: 'Argus PreViewer', hint: 'Red and yellow', where: 'Around the middle of the camera cabinet.', what: 'Argus PreViewer slide viewer in its red and yellow box.' },
+        { id: 'scotts mower maker', name: 'Scott’s Mower Maker', hint: 'It’s *Manufacturer*, actually', where: 'On the wall, to the right of Hanimex’s Movielux.', what: 'Framed group photo of Scott Bonnar Ltd, mower manufacturers.' },
+        { id: 'porcelain lobster', name: 'Porcelain lobster', hint: 'Would you like a plate of lobster?', where: 'At the bottom of the wooden cabinet, diagonally opposite the camera cabinet.', what: 'Red porcelain lobster on an ornamental plate.' }
       ]
     },
     {
       sweep: '3hdk0cskxw0apbr2iw8016htb', clue: 'wall climbing baby.mp3',
       riddle: 'Watch the {wall climbing baby|wall climbing baby} as they play {hide and seek|hide and seek}, searching for the {barley|barley} and some {some flumis|Flumi\u2019s} to put them to sleep',
       items: [
-        { id: 'wall climbing baby', name: 'Wall climbing baby', hint: '', where: 'On top of the cabinet, above the Flumi\u2019s sign.' },
-        { id: 'hide and seek', name: 'Hide and seek', hint: '', where: 'In the bottom right-hand corner of the cabinet, next to the Flumi\u2019s sign.' },
-        { id: 'barley', name: 'Barley', photo: 'barley.jpg', hint: '', where: 'In the same cabinet as hide and seek.' },
-        { id: 'some flumis', name: 'Some Flumi’s', hint: '', where: 'Down and to the right of the barley, at about 45 degrees, towards hide and seek.' }
+        { id: 'wall climbing baby', name: 'Wall climbing baby', hint: 'It’s a baby climbing a wall', where: 'On top of the cabinet, above the Flumi’s sign.', what: 'Cream figurine of a small child climbing a brick wall.' },
+        { id: 'hide and seek', name: 'Hide and seek', hint: 'Helps hide loose hairs', where: 'In the bottom right-hand corner of the cabinet, next to the Flumi’s sign.', what: 'Old paper packet branded “The Hide & Seek”, with silk hair nets inside.' },
+        { id: 'barley', name: 'Barley', photo: 'barley.jpg', hint: 'Barley comes from a can', where: 'On the cabinet, opposite “Scott’s Mower Maker”.', what: 'White kitchen canister labelled “Barley”.' },
+        { id: 'some flumis', name: 'Some Flumi’s', hint: 'Take a drink', where: 'Below the Barley, in the cabinet.', what: 'Old bottle of Flumis influenza medicine.' }
       ]
     },
     {
       sweep: 'r7sd2g426fhbfa2wdh5dfxy5d', clue: 'an odd purves terms.mp3',
       riddle: 'A {a pair of old jugs|pair of old jugs}, an {odd purves terms|odd purves terms}, a {a third more time|third more time}, and a {round thing|round thing that serves}',
       items: [
-        { id: 'a pair of old jugs', name: 'A pair of old jugs', hint: '', where: 'Third shelf up, in the cabinet to the left of the clock.' },
-        { id: 'odd purves terms', name: 'An odd Purves terms', hint: '', where: 'Written on the Bridge Estate sign, to the right of the clock and the solar cabinet.' },
-        { id: 'a third more time', name: 'A third more time', hint: '', where: '' },
-        { id: 'round thing', name: 'A round thing', hint: '', where: '' }
+        { id: 'a pair of old jugs', name: 'A pair of old jugs', hint: '*Actual* jugs', where: 'Third shelf up, in the cabinet to the left of the clock.', what: 'Two square, cream, Johnnie Walker whisky jugs.' },
+        { id: 'odd purves terms', name: 'An odd Purves terms', hint: 'Want to buy a Bridge?', where: 'Written on the Bridge Estate sign, to the right of the clock and the solar cabinet.', what: 'The words “Odd”, “Purves”, and “Terms” on an 1883 land sale poster.' },
+        { id: 'a third more time', name: 'A third more time', hint: 'What has extra time?', where: 'To the left of the solar cabinet.', what: 'Regulator wall clock with what appears to be a 31-hour dial.' },
+        { id: 'round thing', name: 'A round thing that serves', hint: 'Not a tennis racquet', where: 'On top of the cabinet with the pair of old jugs in it.', what: 'A round metal serving tray.' }
       ]
     },
     {
       sweep: '20qckty5qi20t39838cq274rc', clue: '',
       riddle: '{three wooden discs|Three wooden discs} are not floating for certain, but {australia in stitches|Australia is in stitches} across from a {cat in a turban|cat in a turban}',
       items: [
-        { id: 'three wooden discs', name: 'Three wooden discs', hint: '', where: 'To the left of the lamp, which is to the left of the typewriter.' },
-        { id: 'australia in stitches', name: 'Australia in stitches', aliases: ['embroidered australia'], hint: '', where: 'On the right shoulder of the jacket on the mannequin.' },
-        { id: 'cat in a turban', name: 'Cat in a turban', hint: '', where: 'In the cabinet opposite the typewriter, directly to the right of the painting.' }
+        { id: 'three wooden discs', name: 'Three wooden discs', hint: 'Brown circles', where: 'To the left of the lamp, which is to the left of the typewriter.', what: 'Three-tier wooden stand with plates on it.' },
+        { id: 'australia in stitches', name: 'Australia is in stitches', aliases: ['embroidered australia'], hint: 'It’s not a joke', where: 'On the right shoulder of the jacket on the mannequin.', what: 'Embroidered “Australia” shoulder patch on a uniform jacket.' },
+        { id: 'cat in a turban', name: 'Cat in a turban', hint: 'He has golden eyes', where: 'In the cabinet opposite the typewriter, directly to the right of the painting.', what: 'China cat figurine in a turban and robe.' }
       ]
     },
     {
       sweep: 'dy113u49qt5s7y38ms7ibmd9b', clue: 'she disinterestedly sat.mp3',
       riddle: 'On fine velvet, {she disinterestedly sat|she disinterestedly sat}, while below {two chambermen|two chambermen chatted}, opposing the {picked pack|pack}',
       items: [
-        { id: 'she disinterestedly sat', name: 'She disinterestedly sat', hint: '', where: 'The painting on the wall, behind the light fixture.' },
-        { id: 'two chambermen', name: 'Two chambermen', hint: '', where: 'Under the wooden table at the end of the row.' },
-        { id: 'picked pack', name: 'The picked pack', hint: '', where: 'On the floor, at the other end of the row from the two chambermen.' }
+        { id: 'she disinterestedly sat', name: 'She disinterestedly sat', hint: 'Maybe she didn’t like her haircut?', where: 'The painting on the wall, behind the light fixture.', what: 'Gold-framed portrait of a child on a red velvet seat.' },
+        { id: 'two chambermen', name: 'Two chambermen', hint: 'It’s not a bowl, it’s a pot', where: 'Under the wooden table at the end of the row.', what: 'Chamber pot decorated with two men.' },
+        { id: 'picked pack', name: 'The picked pack', hint: 'It’s not a peck of pickled peppers', where: 'On the floor, at the other end of the row from the two chambermen.', what: 'Wrigley’s Juicy Fruit “Pick a pack” advertising sign.' }
       ]
     },
     {
       sweep: 'rxgziepm3g4e0fgdgnwwk6efd', clue: '',
       riddle: 'The {viking preserve|Viking preserves}, and {two box of confetti|two box of confetti}, a {drinking urn|drinking urn}, and {confetti|one more confetti}',
       items: [
-        { id: 'viking preserve', name: 'Viking preserves', hint: '', where: 'On the red carpet, at the bottom of the cabinet.' },
-        { id: 'two box of confetti', name: 'Two box of confetti', hint: '', where: 'To the right of the gramophone horn.' },
-        { id: 'drinking urn', name: 'Drinking urn', hint: '', where: 'Opposite the gramophone, to the left of the grandfather clock.' },
-        { id: 'confetti', name: 'Confetti', hint: '', where: 'Below the red lantern, on top of the cabinet to the left of the gramophone.' }
+        { id: 'viking preserve', name: 'Viking preserves', hint: 'Jam marauders', where: 'On the red carpet, at the bottom of the cabinet.', what: 'Framed Viking Jams label.' },
+        { id: 'two box of confetti', name: 'Two box of confetti', hint: 'Side by side', where: 'To the right of the gramophone horn.', what: 'Two long blue and white checkered confetti boxes.' },
+        { id: 'drinking urn', name: 'Drinking urn', hint: 'Not the other kind of urn', where: 'Opposite the gramophone, to the left of the mini grandfather clock.', what: 'Metal urn with a tap, on a footed stand.' },
+        { id: 'confetti', name: 'One more confetti', hint: 'Just like the other two, but completely different', where: 'Below the red lantern, on top of the cabinet to the left of the gramophone.', what: 'Single brown and orange confetti box.' }
       ]
     },
     {
       sweep: 'w2bre69ufwyaywn11ch032aaa', clue: '',
       riddle: 'As the {eagle|Eagle soars}, and {beatles|Beatles cascade}, a {gnome all alone|lone gnome} spies a {blue hand|shiny blue hand holding a cone}, he might make his home',
       items: [
-        { id: 'eagle', name: 'Eagle', hint: '', where: 'In the glass cabinet, on the top shelf, with a small wooden cabinet directly above.' },
-        { id: 'beatles', name: 'Beatles', hint: '', where: 'On a small wooden shelf, next to the large red pot.' },
-        { id: 'gnome all alone', name: 'Gnome all alone', hint: '', where: 'On the bottom shelf, directly below the Eagle.' },
-        { id: 'blue hand', name: 'Blue hand', hint: '', where: 'Second shelf up, in the cabinet directly opposite the gnome.' }
+        { id: 'eagle', name: 'Eagle', hint: 'It’s an eagle', where: 'In the glass cabinet, on the top shelf, with a small wooden cabinet directly above.', what: 'Eagle figurine with its wings spread.' },
+        { id: 'beatles', name: 'Beatles cascade', hint: 'It’s not a bunch of bugs', where: 'On a small wooden shelf, next to the large red pot.', what: 'Magazine with the Beatles on the cover.' },
+        { id: 'gnome all alone', name: 'Lone gnome', hint: 'He’s only little', where: 'On the bottom shelf, directly below the Eagle.', what: 'Small painted gnome with a price tag.' },
+        { id: 'blue hand', name: 'Shiny blue hand holding a cone', hint: 'It’s probably made of glass', where: 'Second shelf up, in the cabinet directly opposite the gnome.', what: 'Blue vase shaped like a hand holding a cone.' }
       ]
     },
     {
       sweep: 'dimg015tts6u2b30hh0pndaqd', clue: '',
       riddle: 'The {mock ducks|flock of mock ducks} hang out far from the {wooden goanna|wooden goanna}, and halfway across, an {unarmed man|unarmed man wears a red bandana}',
       items: [
-        { id: 'mock ducks', name: 'Mock ducks', hint: '', where: 'On the wall behind Phil.' },
-        { id: 'wooden goanna', name: 'Wooden goanna', hint: '', where: 'On the floor.' },
-        { id: 'unarmed man', name: 'Unarmed man', hint: '', where: 'On a small wooden cabinet in the hallway, below the Sons of Australia poster.' }
+        { id: 'mock ducks', name: 'Flock of mock ducks', hint: 'Don’t look for cover, they aren’t real', where: 'On the wall behind Phil.', what: 'Flock of gold and brown porcelain wall ducks.' },
+        { id: 'wooden goanna', name: 'Wooden goanna', hint: 'Like a lizard drinking', where: 'On the floor, below the Wrigley’s sign.', what: 'Carved wooden goanna.' },
+        { id: 'unarmed man', name: 'Unarmed man wearing a red bandana', hint: 'He has no guns', where: 'On a small wooden cabinet in the hallway, below the Sons of Australia poster.', what: 'Painted bust of a Native American man in a red headband, with no arms.' }
       ]
     },
     {
       sweep: 'iwaxrd4g1gki6i64y6dk1iuhd', clue: '',
       riddle: 'Whose {whose head|head} is that, to the left of the {hat|hat}, to the right of the {runners|runners}, above the {the plugs|plugs}, in front of the {the hugs|hugs}?',
       items: [
-        { id: 'whose head', name: 'Whose head', hint: '', where: 'Down the hallway, heading away from the front door.' },
-        { id: 'hat', name: 'Hat', hint: '', where: 'To the right of the head.' },
-        { id: 'runners', name: 'Runners', hint: '', where: 'Top right of the shelf to the left of the hat.' },
-        { id: 'the plugs', name: 'The plugs', hint: '', where: 'On the floor below the hat.' },
-        { id: 'the hugs', name: 'The hugs', hint: '', where: 'On the small shelf opposite the wooden shelf with the runners on it.' }
+        { id: 'whose head', name: 'Whose head', hint: 'In the blue cap', where: 'Down the hallway, heading away from the front door.', what: 'Mannequin head wearing a cap, on a stand.' },
+        { id: 'hat', name: 'Hat', hint: 'Another blue cap', where: 'To the right of the head.', what: 'Dark blue peaked cap with a silver monogram, on a stand.' },
+        { id: 'runners', name: 'Runners', hint: 'Rugs, jocks, or stockings?', where: 'Top right of the shelf to the left of the hat.', what: 'Basket label listing runners.' },
+        { id: 'the plugs', name: 'The plugs', hint: 'Have you got the hook-up?', where: 'On the floor below the hat.', what: 'Framed plug tobacco advertisement.' },
+        { id: 'the hugs', name: 'The hugs', hint: 'All a board', where: 'On the small shelf opposite the wooden shelf with the runners on it.', what: 'Vintage advertisement of a couple hugging beside a boat.' }
       ]
     },
     {
       sweep: 'aty78ze3y9ddyg8702gmncdma', clue: '',
       riddle: 'When I {dimboola|rowed from Dimboola}, to {egypt etc|Egypt etc}, I wore my {akubra|Akubra} and spied a {tiger|tiger}, a {butterfly|butterfly}, and {horse head|horse head} to end it',
       items: [
-        { id: 'dimboola', name: 'Dimboola', hint: '', where: 'To the right of the table in front of the two wooden shelves.' },
-        { id: 'egypt etc', name: 'Egypt etc', hint: '', where: 'On the second shelf, opposite Dimboola.' },
-        { id: 'akubra', name: 'Akubra', hint: '', where: 'On the red case, to the right of the cross-stitch frame.' },
-        { id: 'tiger', name: 'Tiger', hint: '', where: 'On the wall below the fish paintings, to the left.' },
-        { id: 'butterfly', name: 'Butterfly', hint: '', where: 'Next to the Scotch pendant.' },
-        { id: 'horse head', name: 'Horse head', hint: '', where: 'On the wall, directly above where the two wooden shelves join.' }
+        { id: 'dimboola', name: 'Dimboola', hint: 'An original article', where: 'To the right of the table in front of the two wooden shelves.', what: 'Dimboola Rowing Club regatta print.' },
+        { id: 'egypt etc', name: 'Egypt etc', hint: 'Literally', where: 'On the second shelf, opposite Dimboola.', what: 'Egypt etc.' },
+        { id: 'akubra', name: 'Akubra', hint: 'An Akubra is a kind of hat', where: 'On the red case, to the right of the cross-stitch frame.', what: 'Akubra hat box.' },
+        { id: 'tiger', name: 'Tiger', hint: 'Telling tall tails', where: 'On the wall below the fish paintings, to the left.', what: 'Tall painting of a tiger.' },
+        { id: 'butterfly', name: 'Butterfly', hint: 'Unlike the ointment', where: 'Next to the Scotch pendant.', what: '“Live, laugh, love” sign with a butterfly on it.' },
+        { id: 'horse head', name: 'Horse head', hint: 'Not a threat', where: 'On the wall, directly above where the two wooden shelves join.', what: 'Framed painting of a horse with a woman and a kitten.' }
       ]
     }
   ];
@@ -580,9 +581,9 @@
       position: absolute !important; top: 0 !important; left: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
       box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: var(--es3d-bar) !important; min-height: 0 !important; max-height: none !important;
       margin: 0 !important; padding: 0 var(--es3d-bar) !important; text-align: center !important; overflow: hidden !important;
-      font-size: calc(var(--es3d-bar) * 0.44) !important; line-height: 1.15 !important;
+      font-size: calc(var(--es3d-bar) * var(--es3d-title, 0.44)) !important; line-height: 1.15 !important;
     }
-    #customBillboardFull.photo .tag-text-content .tag-label { margin: 0 !important; padding: 0 !important; font-size: inherit !important; white-space: nowrap !important; }
+    #customBillboardFull.photo .tag-text-content .tag-label { margin: 0 !important; padding: 0 !important; font-size: inherit !important; white-space: normal !important; text-wrap: balance; }
     #customBillboardFull.photo .tag-text-content .tag-description:empty, #customBillboardFull.photo .tag-text-content .titefleche { display: none !important; }
     #customBillboardFull.photo .tag-media-content {
       position: absolute !important; top: var(--es3d-bar) !important; left: 0 !important; display: block !important; box-sizing: border-box !important;
@@ -1326,7 +1327,7 @@
     const steps = [];
     if (item.hint) steps.push({ label: 'A nudge', text: item.hint });
     if (item.where) steps.push({ label: 'Where to look', text: item.where });
-    steps.push({ label: 'What it is', text: item.reveal || item.name + '.' });
+    steps.push({ label: 'What it is', text: item.what || item.name + '.' });
     return steps;
   }
 
@@ -1347,7 +1348,7 @@
       const stage = Math.min(state.hintStage[item.id] || 0, steps.length);
       return `<div class="es3d-hint-card" data-card="${i}">
         <div class="es3d-hint-title">${title}<span>${stage} of ${steps.length} hints shown</span></div>
-        ${steps.slice(0, stage).map((step, n) => '<div class="es3d-hint"><b>Hint ' + (n + 1) + ': ' + esc(step.label) + '</b>' + esc(step.text) + '</div>').join('')}
+        ${steps.slice(0, stage).map((step, n) => '<div class="es3d-hint"><b>Hint ' + (n + 1) + ': ' + esc(step.label) + '</b>' + esc(step.text).replace(/\*([^*]+)\*/g, '<em>$1</em>') + '</div>').join('')}
         ${stage < steps.length
           ? '<button class="es3d-btn es3d-small" type="button" data-hint="' + i + '">Show hint ' + (stage + 1) + ' of ' + steps.length + '</button>'
           : '<div class="es3d-note">That is every hint. Now find it and click it.</div>'}
@@ -2044,6 +2045,26 @@
     return [labelEl ? labelEl.textContent : '', img ? img.getAttribute('src') : '', full && full.classList.contains('audio') ? 'audio' : 'item'].join('|');
   }
 
+  // The popup's title is the riddle's own highlighted words for the object, the
+  // same as on the floor disc, whatever is typed into MPEmbed. Long ones shrink
+  // and then wrap to two lines so the whole title always shows.
+  function setPopupTitle(labelEl, item) {
+    const text = labelEl && labelEl.querySelector('.tag-label');
+    if (!text || !item) return;
+    if (text.textContent !== item.riddleWords) text.textContent = item.riddleWords;
+    fitPopupTitle();
+  }
+  function fitPopupTitle() {
+    const bar = document.querySelector('#customBillboardFull.photo .tag-text-content');
+    if (!bar) return;
+    ['0.44', '0.38', '0.34', '0.3'].some((size) => {
+      bar.style.setProperty('--es3d-title', size);
+      const text = bar.querySelector('.tag-label');
+      return !text || text.offsetHeight <= bar.clientHeight * 0.92;
+    });
+  }
+  window.addEventListener('resize', fitPopupTitle);
+
   function handleOverlayState() {
     const overlay = document.getElementById('customBillboardFullOverlay');
     if (!overlay) return;
@@ -2078,7 +2099,10 @@
           const src = img ? img.getAttribute('src') : '';
           registerFind(label, src);
           const level = state.phase === 'playing' ? LEVELS[state.levelIndex] : null;
-          playFilm(level ? matchItem(level, label, src) : null, img);
+          const item = level ? matchItem(level, label, src) : null;
+          setPopupTitle(labelEl, item);
+          handledSignature = popupSignature(overlay); // the new title is not a new popup
+          playFilm(item, img);
         }
       });
     }
