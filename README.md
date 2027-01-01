@@ -30,7 +30,7 @@ After merging a change into `main`, open `https://purge.jsdelivr.net/gh/ABMvisua
 
 Each object's popup plays a short silent film over its photo, then holds on the last frame. The films are not on `main`: each level has a branch of its own, `popup-videos-level-01` to `popup-videos-level-14`, because jsDelivr stops serving a branch once it passes 50 MB, and any single file over 20 MB.
 
-- Every object has two files, named after its id: `pink-bo-peep.mp4` (1920 x 1080) and `pink-bo-peep-720.mp4` (1280 x 720, used on phones and slow connections). H.264, 30 fps, no audio track.
+- Every object has three files, named after its id: `pink-bo-peep.mp4` (1920 x 1080), `pink-bo-peep-720.mp4` (1280 x 720, used on sideways phones and slow connections), and `pink-bo-peep-tall.mp4` (720 x 1080, vertical, used whenever the screen is upright). H.264, 30 fps, no audio track.
 - To replace a film, push the new files to that level's branch under the same names, then put the branch's new commit id in `FILM_VERSIONS` in `mashup_es3d.js`. Asking for an exact version means players never get an out-of-date copy.
 - Objects without a film are listed in `NO_FILM`; `FILMS_ON` switches all films off.
 - The photo stays underneath, so a missing, blocked, or slow film leaves the popup as it was. Players using reduced motion see photos only.
@@ -47,7 +47,7 @@ Each object's popup plays a short silent film over its photo, then holds on the 
 - **Riddle wording:** the floor discs are the master copy, because the recordings follow them. All 14 levels now match their discs word for word, including which words are highlighted. Level 14 uses "spied a tiger", as in the editable disc template.
 - **Design:** every visual change is shown as options and chosen before it is built. Settled: charcoal panels, cream text, plain sans-serif, and the Eye Spy 3D logo's lime as the accent. Open: swapping the round riddle discs in `nadirs/` into the tour, the logo on the title screen, and phone-framed or moving photos.
 - **Intro video:** to be replaced (`YOUTUBE_VIDEO_ID`).
-- **Phones:** tall popup images are a first attempt and untested on a real phone.
+- **Phones:** every popup is one standard size, set in the CSS: a title bar with a 16:9 picture on wide screens, or a 2:3 vertical picture on upright ones.
 - **Multiplayer:** shared rooms so friends in different places can play together and talk, most likely as a Discord Activity.
 
 ## Copyright

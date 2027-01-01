@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4029)
+// EYE SPY 3D - ENGINE (V4030)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4029';
+  const VERSION = 'V4030';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -60,20 +60,20 @@
   const FILMS_ON = true;
   const FILM_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@';
   const FILM_VERSIONS = [
-    '91a924e08a7a', // level 1
-    '9dc972b9306c', // level 2
-    'ab50328d09f5', // level 3
-    '75f9a4a04a7c', // level 4
-    '250210bb0655', // level 5
-    '27745b61dfaa', // level 6
-    '3e36c83c747a', // level 7
-    'a324b493c234', // level 8
-    '4313b17b87b1', // level 9
-    '71d83e8ea8ec', // level 10
-    'd22cefc24913', // level 11
-    '1c8b81347097', // level 12
-    '6db6b9648d17', // level 13
-    '0fc251aac49b', // level 14
+    'a435099dca2f', // level 1
+    'ad6db92984f3', // level 2
+    '86cdced079ee', // level 3
+    '165396b26f56', // level 4
+    '0aeab97a683a', // level 5
+    'fbe3c708649f', // level 6
+    '94b5957fa5c6', // level 7
+    '0ca0e6c2aa62', // level 8
+    '93b5324a534e', // level 9
+    '26e0ad145162', // level 10
+    '11385af842a8', // level 11
+    '5a8c72b942f2', // level 12
+    '9611e43767c0', // level 13
+    '1a8c3899ee18', // level 14
   ];
   // Objects with no film yet: their popup keeps the photo.
   const NO_FILM = [];
@@ -558,12 +558,45 @@
       color: ${THEME.barText} !important; text-shadow: none !important;
     }
 
-    /* Tall screens: fill the popup's height and crop the wide photo's sides. */
-    @media (orientation: portrait) {
-      #customBillboardFull.photo img.tag-image {
-        width: 100% !important; height: 72vh !important; aspect-ratio: auto !important;
-        object-fit: cover !important; object-position: center !important;
-      }
+    /* One standard popup for every object: a title bar with the picture under
+       it, as large as fits. Wide (16:9) on computers and sideways phones,
+       vertical (2:3) on upright screens. Sized here rather than left to
+       MPEmbed, whose own sizing collapses on phones. */
+    :root { --es3d-bar: clamp(44px, 9vmin, 76px); --es3d-tall: 100vh; --es3d-shape: calc(16 / 9); }
+    @media (orientation: portrait) { :root { --es3d-shape: calc(2 / 3); } }
+    @supports (height: 100dvh) { :root { --es3d-tall: 100dvh; } }
+    #customBillboardFullOverlay #customBillboardFull.photo {
+      --es3d-wide: min(94vw, calc((var(--es3d-tall) - var(--es3d-bar) - 24px) * var(--es3d-shape)));
+      position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: 0 !important;
+      margin: auto !important; padding: 0 !important; transform: none !important; display: block !important;
+      width: var(--es3d-wide) !important; height: calc(var(--es3d-wide) / var(--es3d-shape) + var(--es3d-bar)) !important;
+      min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important;
+    }
+    #customBillboardFull.photo .customBillboardBG, #customBillboardFull.photo .customBillboardBackground, #customBillboardFull.photo .billboard-content {
+      display: block !important; box-sizing: border-box !important; width: 100% !important; height: 100% !important;
+      min-width: 0 !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important;
+    }
+    #customBillboardFull.photo .tag-text-content {
+      position: absolute !important; top: 0 !important; left: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+      box-sizing: border-box !important; width: 100% !important; max-width: none !important; height: var(--es3d-bar) !important; min-height: 0 !important; max-height: none !important;
+      margin: 0 !important; padding: 0 var(--es3d-bar) !important; text-align: center !important; overflow: hidden !important;
+      font-size: calc(var(--es3d-bar) * 0.44) !important; line-height: 1.15 !important;
+    }
+    #customBillboardFull.photo .tag-text-content .tag-label { margin: 0 !important; padding: 0 !important; font-size: inherit !important; white-space: nowrap !important; }
+    #customBillboardFull.photo .tag-text-content .tag-description:empty, #customBillboardFull.photo .tag-text-content .titefleche { display: none !important; }
+    #customBillboardFull.photo .tag-media-content {
+      position: absolute !important; top: var(--es3d-bar) !important; left: 0 !important; display: block !important; box-sizing: border-box !important;
+      width: 100% !important; max-width: none !important; height: calc(100% - var(--es3d-bar)) !important; min-height: 0 !important; max-height: none !important;
+      margin: 0 !important; padding: 0 !important; overflow: hidden !important;
+    }
+    #customBillboardFull.photo .tag-media-content img.tag-image {
+      display: block !important; width: 100% !important; height: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 0 !important; max-height: none !important;
+      margin: 0 !important; padding: 0 !important; aspect-ratio: auto !important; object-fit: cover !important; object-position: center !important;
+    }
+    #customBillboardFullOverlay #customBillboardFull.photo i[class*="close"] {
+      position: absolute !important; float: none !important; transform: none !important; margin: 0 !important; padding: 0 !important; zoom: 1 !important;
+      top: calc(var(--es3d-bar) * 0.12) !important; right: calc(var(--es3d-bar) * 0.12) !important;
+      width: auto !important; height: auto !important; font-size: calc(var(--es3d-bar) * 0.76) !important; line-height: 1 !important;
     }
 
     /* The film sits exactly over the popup photo. The rules above hide every
@@ -1784,8 +1817,8 @@
       });
     } else {
       set(labelEl, {
-        display: 'block', width: '100%', 'box-sizing': 'border-box', 'text-align': 'center', 'font-size': '240%',
-        color: THEME.barText, margin: '0', 'background-color': THEME.bar, padding: '14px 24px',
+        // Size and position come from the standard popup rules in the stylesheet.
+        color: THEME.barText, 'background-color': THEME.bar,
         'font-weight': '800', 'font-family': 'system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif'
       });
     }
@@ -1843,6 +1876,7 @@
   const FILM_PATIENCE = 20000; // ms to wait for a film before leaving the photo up
   const filmCache = {};       // address -> blob address, for this level and the next
   let stopFilm = null;
+  let replayFilm = null;
 
   function filmSlug(id) {
     return id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1853,11 +1887,18 @@
     return !!net && (net.saveData || /(^|-)[23]g$/.test(net.effectiveType || ''));
   }
 
+  // Every film comes in two shapes: wide (16:9), and vertical (2:3) for a
+  // screen held upright. The popup box changes shape to match, in the CSS.
+  const uprightQuery = window.matchMedia('(orientation: portrait)');
+  function uprightScreen() {
+    return uprightQuery.matches;
+  }
+
   function filmUrl(levelIndex, item) {
     if (!FILMS_ON || !item || NO_FILM.includes(item.id)) return '';
     const small = slowConnection() || Math.min(window.innerWidth, window.innerHeight) < 600;
     if (!FILM_VERSIONS[levelIndex]) return '';
-    return FILM_BASE + FILM_VERSIONS[levelIndex] + '/' + filmSlug(item.id) + (small ? '-720' : '') + '.mp4';
+    return FILM_BASE + FILM_VERSIONS[levelIndex] + '/' + filmSlug(item.id) + (uprightScreen() ? '-tall' : small ? '-720' : '') + '.mp4';
   }
 
   // Fetch the level's films while the player is looking around, two at a
@@ -1963,6 +2004,7 @@
       if (early && state.phase === 'playing') preloadFilms(state.levelIndex);
     };
     stopFilm = stop;
+    replayFilm = () => playFilm(item, img);
     patience = setTimeout(stop, FILM_PATIENCE);
     video.addEventListener('playing', () => {
       clearTimeout(patience);
@@ -1981,6 +2023,15 @@
     const started = video.play();
     if (started && started.catch) started.catch(stop);
   }
+
+  // Phone turned on its side (or back) part way through: swap to the other
+  // shape, and fetch the rest of the level in that shape too.
+  function onScreenTurned() {
+    if (state.phase !== 'playing') return;
+    preloadFilms(state.levelIndex);
+    if (stopFilm && replayFilm) replayFilm();
+  }
+  if (uprightQuery.addEventListener) uprightQuery.addEventListener('change', onScreenTurned);
 
   let overlayWasOpen = false;
   let handledSignature = null;
