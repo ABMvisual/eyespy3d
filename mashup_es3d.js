@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4033)
+// EYE SPY 3D - ENGINE (V4034)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4033';
+  const VERSION = 'V4034';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -697,8 +697,21 @@
     #es3d-video-frame, #es3d-video iframe, #es3d-video-file { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
     #es3d-video-file { display: block !important; visibility: visible !important; opacity: 1 !important; left: 0 !important; background: #000; pointer-events: auto !important; }
     #es3d-video-skip { position: absolute; right: 1.5em; bottom: 1.5em; z-index: 2; }
-    /* Our own videos have a play bar along the bottom: keep the button clear of it. */
-    #es3d-video.es3d-own #es3d-video-skip { bottom: auto; top: max(1em, env(safe-area-inset-top)); right: 1em; }
+    #es3d-video-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 0.6em;
+      padding: 0.3em 0.8em max(0.3em, env(safe-area-inset-bottom)); background: #171613; color: var(--es-cream);
+    }
+    #es3d-video-bar button { flex: none; width: 2.4em; height: 2.4em; padding: 0.3em; display: flex; align-items: center; justify-content: center; background: none; border: none; color: inherit; }
+    #es3d-video-bar button svg { width: 100%; height: 100%; }
+    #es3d-video-bar input {
+      flex: 1; min-width: 0; height: 0.4em; margin: 0; border-radius: 1em; -webkit-appearance: none; appearance: none; cursor: pointer !important;
+      background: linear-gradient(to right, var(--es-accent) var(--done, 0%), rgba(255,255,255,0.25) var(--done, 0%));
+    }
+    #es3d-video-bar input::-webkit-slider-thumb { -webkit-appearance: none; width: 1em; height: 1em; border-radius: 50%; background: var(--es-accent); }
+    #es3d-video-bar input::-moz-range-thumb { width: 1em; height: 1em; border: none; border-radius: 50%; background: var(--es-accent); }
+    /* The bar sits under our own videos, not over them, with the Skip button in it. */
+    #es3d-video.es3d-own #es3d-video-frame { inset: 0 0 calc(3em + env(safe-area-inset-bottom)) 0; height: auto; }
+    #es3d-video-bar #es3d-video-skip { position: static; flex: none; width: auto; height: auto; padding: 0.35em 0.9em; border: 2px solid var(--es-cream); white-space: nowrap; }
 
     .es3d-card { background: var(--es-panel); border: 2px solid var(--es-edge); border-radius: 0.45em; box-shadow: 0 6px 24px rgba(0,0,0,0.55); }
     #es3d-prompt {
@@ -1191,6 +1204,38 @@
   // player to level 1. It can be watched again at any time from Help.
   function playIntroVideo(onDone) { playGameVideo('intro', onDone); }
 
+  // Our own play bar. The browser's built-in one shades the whole picture
+  // whenever it shows, which makes the game look dark.
+  function addVideoBar(overlay, video) {
+    const svg = (path) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '" fill="currentColor" stroke="none"/></svg>';
+    const bar = document.createElement('div');
+    bar.id = 'es3d-video-bar';
+    bar.innerHTML = '<button type="button" data-v="play"></button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video"><button type="button" data-v="sound"></button>';
+    overlay.appendChild(bar);
+    const skip = overlay.querySelector('#es3d-video-skip');
+    bar.appendChild(skip);
+    const [play, sound] = bar.querySelectorAll('[data-v]');
+    const seek = bar.querySelector('input');
+    const show = () => {
+      play.innerHTML = video.paused ? svg('M7 4v16l13-8z') : svg('M6 4h4v16H6zM14 4h4v16h-4z');
+      play.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+      sound.innerHTML = icon(state.muted ? 'soundOff' : 'riddle');
+      sound.setAttribute('aria-label', state.muted ? 'Turn sound on' : 'Turn sound off');
+    };
+    const toggle = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+    play.addEventListener('click', toggle);
+    video.addEventListener('click', toggle);
+    sound.addEventListener('click', () => { setMuted(!state.muted); show(); });
+    seek.addEventListener('input', () => { if (video.duration) video.currentTime = seek.value / 1000 * video.duration; });
+    video.addEventListener('timeupdate', () => {
+      if (video.duration) seek.value = Math.round(video.currentTime / video.duration * 1000);
+      seek.style.setProperty('--done', seek.value / 10 + '%');
+    });
+    ['play', 'pause'].forEach((name) => video.addEventListener(name, show));
+    video.addEventListener('error', () => { overlay.appendChild(skip); bar.remove(); });
+    show();
+  }
+
   function playGameVideo(name, onDone) {
     const overlay = el('div', 'es3d-video', '<div id="es3d-video-frame"></div><button id="es3d-video-skip" class="es3d-btn es3d-quiet" type="button">' + (name === 'demo' ? 'Close' : 'Skip &gt;') + '</button>');
     let done = false;
@@ -1210,7 +1255,6 @@
       const video = document.createElement('video');
       video.id = 'es3d-video-file';
       video.src = FILM_BASE + VIDEO_VERSIONS[name] + '/' + name + (uprightScreen() ? '-tall' : '') + '.mp4';
-      video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
       video.muted = state.muted;
@@ -1219,6 +1263,7 @@
       // stall. The demo has no YouTube copy, so it simply closes.
       video.addEventListener('error', () => { video.remove(); overlay.classList.remove('es3d-own'); if (YOUTUBE_VIDEO_ID && name === 'intro') playFromYouTube(); else finish(); });
       overlay.querySelector('#es3d-video-frame').appendChild(video);
+      addVideoBar(overlay, video);
       return;
     }
     if (!YOUTUBE_VIDEO_ID) { finish(); return; }
