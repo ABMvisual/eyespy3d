@@ -1,6 +1,6 @@
 # Eye Spy 3D
 
-A hidden-object game played inside a Matterport tour of an antique store. Players hear a riddle at each of 14 scan points and must find and click every object it describes (53 in all).
+A hidden-object game played inside a Matterport tour of an antique shop. Players hear a riddle at each of 14 scan points and must find and click every object it describes (53 in all).
 
 ## What is in this repository
 

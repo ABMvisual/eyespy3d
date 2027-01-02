@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4034)
+// EYE SPY 3D - ENGINE (V4035)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,7 +26,7 @@
     return;
   }
 
-  const VERSION = 'V4034';
+  const VERSION = 'V4035';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
@@ -952,7 +952,7 @@
 
     ui.dim = el('div', 'es3d-dim');
     ui.cover = el('div', 'es3d-cover');
-    ui.loading = el('div', 'es3d-loading', 'Opening the store…');
+    ui.loading = el('div', 'es3d-loading', 'Opening the shop…');
     ui.loading.classList.add('es3d-hidden');
     ui.welcome = el('div', 'es3d-welcome');
     ui.prompt = el('div', 'es3d-prompt', '<p>Welcome to Eye Spy 3D<br>Watch the short intro and the hunt begins.</p><button class="es3d-btn" type="button" id="es3d-prompt-go">Watch the intro</button>');
@@ -1064,7 +1064,7 @@
   // the browser's share sheet (which on a computer offers Notes and Reminders).
   function shareGame() {
     const url = SHARE_URL || document.referrer || location.href;
-    const message = 'Can you find everything hidden in the store? Play Eye Spy 3D: ' + url;
+    const message = 'Can you find everything hidden in the shop? Play Eye Spy 3D: ' + url;
     const u = encodeURIComponent(url);
     const m = encodeURIComponent(message);
     const links = [
@@ -1091,7 +1091,7 @@
       btn.addEventListener('click', () => {
         const target = links[Number(btn.dataset.share)][1];
         if (target.startsWith('native:')) {
-          navigator.share({ title: 'Eye Spy 3D', text: 'Can you find everything hidden in the store?', url: url }).catch(() => {});
+          navigator.share({ title: 'Eye Spy 3D', text: 'Can you find everything hidden in the shop?', url: url }).catch(() => {});
           return;
         }
         copyText(url).then(() => toast(target.slice(5))).catch(() => {
@@ -1465,7 +1465,7 @@
     ];
     openPanel(`
       <h2 class="es3d-help-title">Eye Spy 3D</h2>
-      <p class="es3d-help-intro">Eye Spy 3D is a hidden-object game set inside a real antique store. There are ${LEVELS.length} levels, each with its own riddle and its own objects to find, ${TOTAL_ITEMS} in all. You\u2019re locked in position at each level, so the hunt is all about looking. Play the levels in order or jump around. The fastest player to find every object takes the top spot on the leaderboard.</p>
+      <p class="es3d-help-intro">Eye Spy 3D is a hidden-object game set inside a real antique shop. There are ${LEVELS.length} levels, each with its own riddle and its own objects to find, ${TOTAL_ITEMS} in all. You\u2019re locked in position at each level, so the hunt is all about looking. Play the levels in order or jump around. The fastest player to find every object takes the top spot on the leaderboard.</p>
       <h3>Controls</h3>
       <div class="es3d-help-grid">
         ${controls.map(([iconName, title, text]) => '<div class="es3d-help-card">' + icon(iconName) + '<b>' + title + '</b>' + text + '</div>').join('')}
@@ -1521,13 +1521,13 @@
       <p class="es3d-note">Black panels, white text and heavier outlines.</p>
       <p>${choice('contrast', false, 'Off')}${choice('contrast', true, 'On')}</p>
       <h3>Black and white</h3>
-      <p class="es3d-note">Removes colour from the whole screen, including the store.</p>
+      <p class="es3d-note">Removes colour from the whole screen, including the shop.</p>
       <p>${choice('grey', false, 'Off')}${choice('grey', true, 'On')}</p>
       <h3>Easier-reading text</h3>
       <p class="es3d-note">A dyslexia-friendly typeface with wider letter, word and line spacing.</p>
       <p>${choice('dyslexia', false, 'Off')}${choice('dyslexia', true, 'On')}</p>
       <h3>Reduce motion</h3>
-      <p class="es3d-note">Fades between levels instead of flying through the store, and turns off panel fades.</p>
+      <p class="es3d-note">Fades between levels instead of flying through the shop, and turns off panel fades.</p>
       <p>${choice('still', false, 'Off')}${choice('still', true, 'On')}</p>`);
     document.getElementById('es3d-panel-body').querySelectorAll('button[data-set]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1727,7 +1727,7 @@
     await sdk.Sweep.enable(sweepId).catch(() => {});
     if (state.currentSweep === sweepId) return;
     // With reduced motion on, the view fades to the next level instead of
-    // flying through the store.
+    // flying through the shop.
     const T = sdk.Sweep.Transition;
     const gentle = reducedMotion() ? (T.FADEOUT || T.INSTANT) : T.FLY;
     try {
