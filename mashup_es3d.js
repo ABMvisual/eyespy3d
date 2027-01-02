@@ -1,5 +1,5 @@
 // =============================================================================
-// EYE SPY 3D - ENGINE (V4032)
+// EYE SPY 3D - ENGINE (V4033)
 // Copyright (c) 2026 ABM visual, Adelaide, South Australia. All rights reserved.
 // Not open source. No part of this game, its code, riddles, hints, design, text,
 // audio or artwork may be copied, modified or reused without written permission.
@@ -26,16 +26,19 @@
     return;
   }
 
-  const VERSION = 'V4032';
+  const VERSION = 'V4033';
   console.log('EYE SPY 3D — ' + VERSION + ' loaded');
 
   // ---------------------------------------------------------------------------
   // CONFIG
   // ---------------------------------------------------------------------------
-  // The intro video. If INTRO_VIDEO_FILE names a video file in this repo
-  // (an .mp4 under 20 MB), it plays in a plain player with no YouTube
-  // branding. While it is empty, the YouTube video is used instead.
-  const INTRO_VIDEO_FILE = '';
+  // The two videos. The short intro plays before the game starts; the longer
+  // demo, a full tour of the buttons, is in How to play. Each has a wide
+  // version and an upright one (-tall) for phones held upright. They sit on
+  // branches of their own (game-intro and game-demo), asked for by exact
+  // version so players never get an old copy: after changing a video, put its
+  // branch's new commit id here. Empty = the old YouTube intro, or no demo button.
+  const VIDEO_VERSIONS = { intro: '5a23816f55d4', demo: 'e3caf3f2cc6a' };
   const YOUTUBE_VIDEO_ID = 'Ly2dwu4pTVo';
   const ASSET_BASE = 'https://cdn.jsdelivr.net/gh/ABMvisual/eyespy3d@main/';
   // Web app URL of backend/leaderboard.gs once deployed. While empty, scores
@@ -694,6 +697,8 @@
     #es3d-video-frame, #es3d-video iframe, #es3d-video-file { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
     #es3d-video-file { display: block !important; visibility: visible !important; opacity: 1 !important; left: 0 !important; background: #000; pointer-events: auto !important; }
     #es3d-video-skip { position: absolute; right: 1.5em; bottom: 1.5em; z-index: 2; }
+    /* Our own videos have a play bar along the bottom: keep the button clear of it. */
+    #es3d-video.es3d-own #es3d-video-skip { bottom: auto; top: max(1em, env(safe-area-inset-top)); right: 1em; }
 
     .es3d-card { background: var(--es-panel); border: 2px solid var(--es-edge); border-radius: 0.45em; box-shadow: 0 6px 24px rgba(0,0,0,0.55); }
     #es3d-prompt {
@@ -804,7 +809,7 @@
     .es3d-help-card svg { display: block; width: 2em; height: 2em; margin-bottom: 0.3em; color: var(--es-accent); }
     #es3d-panel .es3d-help-title { color: var(--es-accent); }
     .es3d-help-intro { font-size: 1.1em; }
-    #es3d-rewatch { margin-top: 0.6em !important; }
+    #es3d-panel [data-video] { margin: 0.2em 0.5em 0.4em 0 !important; }
     .es3d-section { padding: 0.8em 0 0.1em; margin-top: 0.8em; border-top: 2px solid var(--es-line); }
     .es3d-section h3 { margin-top: 0 !important; }
 
@@ -1184,8 +1189,10 @@
   // --- INTRO VIDEO (own overlay, no MPEmbed involvement) ---
   // First watched from the lobby, where finishing or skipping it takes the
   // player to level 1. It can be watched again at any time from Help.
-  function playIntroVideo(onDone) {
-    const overlay = el('div', 'es3d-video', '<div id="es3d-video-frame"></div><button id="es3d-video-skip" class="es3d-btn es3d-quiet" type="button">Skip &gt;</button>');
+  function playIntroVideo(onDone) { playGameVideo('intro', onDone); }
+
+  function playGameVideo(name, onDone) {
+    const overlay = el('div', 'es3d-video', '<div id="es3d-video-frame"></div><button id="es3d-video-skip" class="es3d-btn es3d-quiet" type="button">' + (name === 'demo' ? 'Close' : 'Skip &gt;') + '</button>');
     let done = false;
     let fallbackTimer = null;
     const finish = () => {
@@ -1198,17 +1205,19 @@
     };
     overlay.querySelector('#es3d-video-skip').addEventListener('click', finish);
 
-    if (INTRO_VIDEO_FILE) {
+    if (VIDEO_VERSIONS[name]) {
+      overlay.classList.add('es3d-own');
       const video = document.createElement('video');
       video.id = 'es3d-video-file';
-      video.src = ASSET_BASE + encodeURIComponent(INTRO_VIDEO_FILE);
+      video.src = FILM_BASE + VIDEO_VERSIONS[name] + '/' + name + (uprightScreen() ? '-tall' : '') + '.mp4';
       video.controls = true;
       video.autoplay = true;
       video.playsInline = true;
       video.muted = state.muted;
       video.addEventListener('ended', finish);
-      // If our own file will not play, fall back to YouTube rather than stall.
-      video.addEventListener('error', () => { video.remove(); if (YOUTUBE_VIDEO_ID) playFromYouTube(); else finish(); });
+      // If our own file will not play, use the old YouTube intro rather than
+      // stall. The demo has no YouTube copy, so it simply closes.
+      video.addEventListener('error', () => { video.remove(); overlay.classList.remove('es3d-own'); if (YOUTUBE_VIDEO_ID && name === 'intro') playFromYouTube(); else finish(); });
       overlay.querySelector('#es3d-video-frame').appendChild(video);
       return;
     }
@@ -1306,7 +1315,8 @@
     const now = Date.now();
     const delta = now - lastTick;
     lastTick = now;
-    if (state.phase !== 'playing' || state.finished || document.hidden || delta > 5000) return;
+    // The clock waits while a video is playing.
+    if (state.phase !== 'playing' || state.finished || document.hidden || delta > 5000 || document.getElementById('es3d-video')) return;
     state.elapsedMs += delta;
     const timer = document.getElementById('es3d-timer');
     if (timer) timer.textContent = formatTime(state.elapsedMs);
@@ -1419,12 +1429,13 @@
       ${steps.map(([title, text], i) => '<div class="es3d-help-row"><span class="es3d-help-num">' + (i + 1) + '</span><div><b>' + title + '</b>' + text + '</div></div>').join('')}
       <h3>The buttons</h3>
       ${buttons.map(([iconName, title, text]) => '<div class="es3d-help-row"><span class="es3d-help-icon">' + icon(iconName) + '</span><div><b>' + title + '</b>' + text + '</div></div>').join('')}
-      <button class="es3d-btn" type="button" id="es3d-rewatch">Watch the intro again</button>`);
-    document.getElementById('es3d-rewatch').addEventListener('click', () => {
+      <h3>Videos</h3>
+      ${VIDEO_VERSIONS.demo ? '<button class="es3d-btn" type="button" data-video="demo">Watch the demo</button> ' : ''}<button class="es3d-btn es3d-quiet" type="button" data-video="intro">Watch the intro again</button>`);
+    ui.panel.querySelectorAll('[data-video]').forEach((button) => button.addEventListener('click', () => {
       closePanel();
       clueAudio.pause();
-      playIntroVideo(() => {});
-    });
+      playGameVideo(button.dataset.video, () => {});
+    }));
   }
 
   // --- DISPLAY SETTINGS ---

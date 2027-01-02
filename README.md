@@ -42,7 +42,7 @@ Each object's popup plays a short silent film over its photo, then holds on the 
 - **Hints:** all written and in the game. Popup titles use the riddle's highlighted words, set by the script, so the labels typed into MPEmbed no longer show. The name recordings still need checking against the names that changed.
 - **Riddle wording:** the floor discs are the master copy, because the recordings follow them. All 14 levels now match their discs word for word, including which words are highlighted. Level 14 uses "spied a tiger", as in the editable disc template.
 - **Design:** every visual change is shown as options and chosen before it is built. Settled: charcoal panels, cream text, plain sans-serif, and the Eye Spy 3D logo's lime as the accent. Open: swapping the round riddle discs in `nadirs/` into the tour, the logo on the title screen, and phone-framed or moving photos.
-- **Intro video:** to be replaced (`YOUTUBE_VIDEO_ID`).
+- **Videos:** the short intro plays before the game and the longer demo is in How to play. Each has a wide and an upright (`-tall`) file on the `game-intro` and `game-demo` branches, asked for by exact version (`VIDEO_VERSIONS`). If the intro will not load, the old YouTube one plays instead.
 - **Phones:** every popup is one standard size, set in the CSS: a title bar with a 16:9 picture on wide screens, or a 2:3 vertical picture on upright ones.
 - **Multiplayer:** shared rooms so friends in different places can play together and talk, most likely as a Discord Activity.
 
